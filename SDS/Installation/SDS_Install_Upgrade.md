@@ -1,10 +1,10 @@
-/*
+[metadata]: # (/*
 Title: Install and update IBM  Security Directory Server V6.4
 Description: Basic guide to install and configure IBM SDS V6.4.
 Date: 2018-05-06
 Author: Tamas Bures
 Template: index
-*/
+*/)
 # Install and update IBM  Security Directory Server V6.4
 
 > **Note:** IBM DB2 installation is not included in this manual, the minimum required DB2 level for SDS: **IBM DB2 10.5.0.9**

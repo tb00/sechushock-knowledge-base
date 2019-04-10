@@ -1,9 +1,10 @@
-/*
+[metadata]: # (/*
 Title: Configuring automatic ITIM Account creation for ISIM AD Authentication
+
 Author: Adam Bulla
-Date: 2018-11-10
+Date: 22018-11-10
 Template: index
-*/
+*/)
 
 # Configuring automatic ITIM Account creation for ISIM AD Authentication
 

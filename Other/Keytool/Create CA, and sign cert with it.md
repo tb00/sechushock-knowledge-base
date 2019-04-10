@@ -1,9 +1,9 @@
-/*
+[metadata]: # (/*
 Title: Create CA, and sign cert with it
-Description: Valami...
+Description: 
 Author: Adam Bulla
 Template: index
-*/
+*/)
 ## Create CA cert for signing
 
 ```bash

@@ -1,8 +1,8 @@
-/*
+[metadata]: # (/*
 Title: LDAP command creator from "properties"
 Author: Adam Bulla
 Template: index
-*/
+*/)
 # LDAP command creator from "properties"
 ## How to use
 Search filter:

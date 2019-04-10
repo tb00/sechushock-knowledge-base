@@ -1,9 +1,9 @@
-/*
+[metadata]: # (/*
 Title: Enable password encryption on SDS
 Author: Tamas Bures
 Date: 2018-03-28
 Template: index
-*/
+*/)
 
 # Purpose
 This document helps you to configure password encryption in IBM Security Directory Server V6.4

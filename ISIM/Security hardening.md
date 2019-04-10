@@ -1,8 +1,8 @@
-/*
+[metadata]: # (/*
 Title: ISIM Security hardening
 Author: Adam Bulla
 Template: index
-*/
+*/)
 # ISIM Security hardening
 
 ## Section 1.1.1-10 Technical password requirements

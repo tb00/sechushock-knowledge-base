@@ -1,8 +1,8 @@
-/*
+[metadata]: # (/*
 Title: Configuring SDS for SSL connection with ISIM
 Author: Adam Bulla
 Template: index
-*/
+*/)
 
 # Configuring SDS for SSL connection with ISIM
 

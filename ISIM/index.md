@@ -1,8 +1,8 @@
-/*
+[metadata]: # (/*
 Title: ISIM
 Author: menu
 Template: toc
-*/
+*/)
 
 # IBM Security Identity manager
 

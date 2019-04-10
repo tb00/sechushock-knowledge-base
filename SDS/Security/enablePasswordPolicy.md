@@ -1,9 +1,9 @@
-/*
+[metadata]: # (/*
 Title: Enable Password Policy in IBM SDS
 Author: Tamas Bures
 Date: 2018-03-28
 Template: index
-*/
+*/)
 # Enable Password Policy in IBM SDS
 ## Enabling Global Password Policy
 1. Create an LDIF file with the following content (i.e. `enableGlobalPasswordPolicy.ldif`):

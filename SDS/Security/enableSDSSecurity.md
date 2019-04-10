@@ -1,9 +1,9 @@
-/*
+[metadata]: # (/*
 Title: Enabling TLS 1.2 for Security Directory Server 6.4
 Author: Tamas Bures
 Date: 2018-03-28
 Template: index
-*/
+*/)
 
 # Enabling TLS 1.2 for Security Directory Server 6.4
 
