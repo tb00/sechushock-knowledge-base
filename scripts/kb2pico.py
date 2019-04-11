@@ -17,7 +17,7 @@ Template: toc
 
 """
 
-EXCLUDED_DIRS = [".git"]
+EXCLUDED_DIRS = [".git", "scripts"]
 EXCLUDED_FILES = [".gitignore"]
 
 for curdir,dirs,files in os.walk(CONTENT_FOLDER):
