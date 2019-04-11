@@ -13,14 +13,20 @@ printf $MAG"# Author:$END %s $MAG#\n$END" $GRN"Tamas Bures <tamas.bures@hu.ibm.c
 printf $MAG"# Version:$END %s (%s)                                                   $MAG#\n$END" $GRN"1.0.0"$END $RED"2019-04-10"$END
 printf $MAG"#################################################################################\n\n"$END
 
+# Checking arguments
+if [ "$#" -ne 2 ]
+then
+	printf "$RED%s$END\n\n" "Invalid number of arguments, please specify the work directory as first argument, and the output directory as a second argument!"
+	exit
+else
+	GITDIR="$1"
+	PICODIR="$2"
+fi
 
 read -p "Are you ready to start the conversion? (Y or y): " -n 1 -r
 echo 
 if [[ $REPLY =~ ^[Yy]$ ]]
 then
-	GITDIR=~/Temp/kb
-	PICODIR=~/Temp/kb_content
-
 	printf "$GRN%s$END: Checking directories...\n\n" "Task 1"
 	printf "\t\t [ %s ] \n" "$MAG$GITDIR$END"
 	if [ ! -d "$GITDIR" ]; then
@@ -53,12 +59,8 @@ then
 	printf "\n$GRN%s$END: Cloning GIT repository: [ $GRN%s$END ]\n\n" "Task 2" "DONE"
 
 	printf "$GRN%s$END: Invoking transformation tool...\n\n" "Task 3"
-	python ~/Temp/kb2pico.py
+	python kb2pico.py
 	printf "\n$GRN%s$END: Invoking transformation tool: [ $GRN%s$END ]\n\n" "Task 3" "DONE"	
-
-	printf "$GRN%s$END: Uploading content to picocms...\n\n" "Task 4"
-	echo "//FIXME"
-	printf "\n$GRN%s$END: Uploading content to picocms: [ $GRN%s$END ]\n\n" "Task 4" "DONE"	
 
 else
 	printf "\n%s\n\n" "We understand you are afraid. Come back when the force is with you! Bye!"
