@@ -7,7 +7,7 @@ Template: index
 ## Redirect HTTP to HTTPS
 
 1. Open the `<IHS/Apache install dir>/conf/httpd.conf` file with a text editor.
-2. Enable the mod_rewrite.<so|dll> by uncommenting the line:
+2. Enable the `mod_rewrite.<so|dll>` by uncommenting the line:
 
 	```bash
 	#LoadModule rewrite_module modules/mod_rewrite.<so|dll>
