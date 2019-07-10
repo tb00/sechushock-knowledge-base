@@ -5,7 +5,7 @@ Date: 2019-02-14
 Author: Peter Kovacsics and Tamas Bures
 Template: index
 */)
-#Title: Upgrade SDS 6.3 to 6.4 in place on AIX
+# Title: Upgrade SDS 6.3 to 6.4 in place on AIX
 
 Quick in place migration from version 6.3 to 6.4 on AIX.
 
@@ -14,7 +14,8 @@ Quick in place migration from version 6.3 to 6.4 on AIX.
 ```bash
 lslpp -l xlC\*
 lslpp -l bos.loc\*
-lslpp -l X11.adt.lib```
+lslpp -l X11.adt.lib
+```
 	
 # Backup
 
@@ -66,7 +67,8 @@ cd /tmp/install
 chown root v10.5fp10_aix64_universal_fixpack.tar.gz
 gunzip v10.5fp10_aix64_universal_fixpack.tar.gz
 tar -xvf v10.5fp10_aix64_universal_fixpack.tar
-rm -r v10.5fp10_aix64_universal_fixpack.tar```
+rm -r v10.5fp10_aix64_universal_fixpack.tar
+```
 
 ### Stopping DB2 fmcd process
 
