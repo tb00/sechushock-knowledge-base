@@ -5,7 +5,7 @@ Date: 2019-02-14
 Author: Peter Kovacsics and Tamas Bures
 Template: index
 */)
-# Title: Upgrade SDS 6.3 to 6.4 in place on AIX
+# Upgrade SDS 6.3 to 6.4 in place on AIX
 
 Quick in place migration from version 6.3 to 6.4 on AIX.
 
