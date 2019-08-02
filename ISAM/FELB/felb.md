@@ -1,3 +1,9 @@
+[metadata]: # (/*
+Title: Why you cannot use ISAM FELB as a transparent load balancer?
+Author: László Czap
+Template: index
+*/)
+
 # Why you cannot use ISAM FELB as a transparent load balancer?
 
 When you use the front-end-load-balancer (FELB) on ISAM in front of the WebSEAL, you don't see the real client IP in the request log, which is annoying. Is it possible to configure it otherwise? From the title, the answer is no. At least not in L4 mode. Here is why.
