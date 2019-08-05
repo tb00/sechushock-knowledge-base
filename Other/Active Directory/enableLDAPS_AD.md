@@ -7,7 +7,8 @@ Template: index
 */)
 
 # Enable LDAP over SSL (LDAPS) for Microsoft Active Directory servers
-By default Microsoft active directory servers will offer LDAP connections over *unencrypted* connections (boo!).
+
+By default Microsoft Active Directory (AD) servers will offer LDAP connections over *unencrypted* connections (boo!).
 
 The steps below will create a new self signed certificate appropriate for use with and thus enabling LDAPS for an AD server. Of course the "self-signed" portion of this guide can be swapped out with a real vendor purchased certificate if required.
 
@@ -24,16 +25,16 @@ $ openssl req -new -x509 -days 3650 -key ca.key -out ca.crt
 You should now have a resulting `ca.key` and `ca.crt` - hold onto these.
 
 ## Import root certificate into trusted store of domain controller
-- From the active directory server, open `Manage computer certificates`.
+- On AD, open `Manage computer certificates`.
 - Add the generated `ca.crt` to the certificate path `Trusted Root Certification Authorities\Certificates`.
 - Done.
 
 ## Create client certificate
 We will now create a client certificate to be used for LDAPS, signed against our generated root certificate.
 
-From the active directory server:
+On AD server:
 
-- Create a new `request.inf` definition with the following contents - replacing `ACTIVE_DIRECTORY_FQDN` with the qualified domain name of your active directory server:
+- Create a new `request.inf` definition with the following contents - replacing `ACTIVE_DIRECTORY_FQDN` with the qualified domain name of your Active Directory server:
 
 	```
 	[Version]
@@ -58,7 +59,7 @@ From the active directory server:
 	OID = 1.3.6.1.5.5.7.3.1 ; Server Authentication
 	```
 
-- Run the following to create a new client certificate request of `client.csr` (note: it's *critical* this is run from the active directory server to ensure a private key -> certificate association):
+- Run the following to create a new client certificate request of `client.csr` (note: it's *critical* this must run on AD to ensure a private key -> certificate association):
 
 	```bash
 	C:\> certreq -new request.inf client.csr
@@ -91,7 +92,7 @@ Back to our OpenSSL system:
 	- `X509v3 Subject Key Identifier`
 
 ## Accept and import certificate
-- From the active directory server with `client.crt` present, run the following:
+- On AD with `client.crt` present, run the following:
 
 	```
 	C:\> certreq -accept client.crt

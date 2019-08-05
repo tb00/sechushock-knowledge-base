@@ -1,6 +1,7 @@
 [metadata]: # (/*
 Title: Adjust SSL ciphers in IBM HTTP Server
-Description: 
+Description: Customize SSL ciphers on IBM IHS.
+Date: 2019-07-18
 Author: Tamas Bures
 Template: index
 */)

@@ -1,6 +1,7 @@
 [metadata]: # (/*
 Title: How to redirect HTTP to HTTPS in IBM HTTP Server or Apache HTTP Server
-Description: 
+Description: Redirect all traffic coming on port 80 to port 443.
+Date: 2019-07-08
 Author: Tamas Bures
 Template: index
 */)
