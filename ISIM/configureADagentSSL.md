@@ -1,6 +1,5 @@
 [metadata]: # (/*
 Title: Configuring automatic ITIM Account creation for ISIM AD Authentication
-
 Author: Adam Bulla
 Date: 22018-11-10
 Template: index
@@ -12,7 +11,8 @@ Template: index
 
 For ISIM to be able to use the workflow extension, it first must be made available to it.
 
-- Copy the attached *createITIMAccountExtension.jar* to `$ISIM_HOME/lib`
+- Copy the attached *createITIMAccountExtension.jar* to `$ISIM_HOME/lib
+`
 - Add the copied jar to the WAS classpath
     - On the WebSphere admin site: Environment / Shared libraries / Choose ITIM_LIB
     - In the classpath field, add the path to the copied jar, e.g. `${ITIM_HOME}/lib/createITIMAccountExtension.jar`
