@@ -14,7 +14,7 @@ When you are using a load balancer, it terminates the connection at the TCP leve
 ## How transparent load balancing works - at least with other vendors?
 
 Part 1. 
-: For opening a new back-end connection, the load balancer needs to forge the source IP and instead of its on address use that of the client who opens the connection on the front-end side. However, after this, the back-end service will address the response to the real client IP instead of the load balancer, so the connection will fail - unless routing is properly configured.
+: For opening a new back-end connection, the load balancer needs to forge the source IP and instead of its own address use that of the client who opens the connection on the front-end side. However, after this, the back-end service will address the response to the real client IP instead of the load balancer, so the connection will fail - unless routing is properly configured.
 
 Part 2. 
 : Because of this, the back-end must use our load balancer as a gateway (typically it is configured as the default gateway), such that the load balancer receives the response packet eventhough it is addressed for the client. 
@@ -26,7 +26,7 @@ Part 3.
 
 ISAM is using HAProxy, which also has such a feature. So, why doesn't it work?
 Part 1.
-: ISAM' HAProxy accepts the advanced configuration parameter `source 0.0.0.0 usesrc clientip`, so Part 1 is &#10004;
+: ISAM's HAProxy accepts the advanced configuration parameter `source 0.0.0.0 usesrc clientip`, so Part 1 is &#10004;
 
 Part 2.
 : You can edit ISAM's routing table and set this properly. If you use multiple interfaces, you can even do the trick if your back-end (typically WebSEAL) and FELB are on the same box, so Part 2 is &#10004;
