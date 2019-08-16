@@ -5,3 +5,4 @@ Template: toc
 */)
 
 # Installation and configuration
+Documents related to Resilient-Circuits integration framework.
