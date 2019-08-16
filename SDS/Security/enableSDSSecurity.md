@@ -197,22 +197,85 @@ isamldap 13412     1  0 Mar13 ?        00:01:38 /opt/ibm/ldap/V6.4/sbin/64/ibmsl
 ```
 
 ## Enable SSL communication
+IBM   SDS   storesits   configuration   in   the   instance   data   directory   under `<instance_home>/etc` directory. IBM suggests not modifying these files directly, instead use the commands to manipulate the configuration. This avoids any mistypes, syntax errors and invalid configuration states.
 
-```bash
-idsldapmodify -h <host> -p <port> -D <user> -w ? -f 01-Enable_SDS_secureComm.ldif
-```
+1. Create an LDIF file with the following content (i.e. `Enable_SDS_secureComm.ldif`):
+
+	```ldif
+	dn: cn=SSL, cn=Configuration
+	changetype: modify
+	replace: ibm-slapdSslAuth
+	ibm-slapdSslAuth: serverAuth
+	
+	dn: cn=SSL, cn=Configuration
+	changetype: modify
+	replace: ibm-slapdSecurity
+	ibm-slapdSecurity: SSLTLS
+	
+	dn: cn=SSL, cn=Configuration
+	changetype: modify
+	replace: ibm-slapdSslKeyDatabase
+	ibm-slapdSslKeyDatabase: <path to keystore>/keystore.kdb
+	
+	dn: cn=SSL, cn=Configuration
+	changetype: modify
+	replace: ibm-slapdSslCertificate
+	ibm-slapdSslCertificate: <label name>
+	
+	dn: cn=SSL, cn=Configuration
+	changetype: modify
+	replace: ibm-slapdSslKeyDatabasepw
+	ibm-slapdSslKeyDatabasepw: <keystore pwd>
+
+	```
+
+2. To execute the LDIF file, use the following command:
+
+	```bash
+	idsldapmodify -h <host> -p <port> -D <user> -w ? -f Enable_SDS_secureComm.ldif
+	```
 
 ## Enable TLS 1.2
 
-```bash
-idsldapmodify -h <host> -p <port> -D <user> -w ? -f /root/LDIFs/02-EnableSDS_TLS_1.2.ldif
-```
+1. Create an LDIF file with the following content (i.e. `Enable_SDS_TLS_1.2.ldif`):
+
+	```ldif
+	dn: cn=SSL, cn=Configuration
+	changetype: modify
+	add: ibm-slapdSecurityProtocol
+	ibm-slapdSecurityProtocol: TLS12
+	```
+
+2. To execute the LDIF file, use the following command:
+
+	```bash
+	idsldapmodify -h <host> -p <port> -D <user> -w ? -f Enable_SDS_TLS_1.2.ldif
+	```
 
 ## Enable TLS 1.2 ciphers
+1. Create an LDIF file with the following content (i.e. `Enable_SDS_TLS_1.2_Ciphers.ldif`):
 
-```bash
-idsldapmodify -h <host> -p <port> -D <user> -w ? -f 03-EnableSDS_TLS_1.2_Ciphers.ldif
-```
+	```ldif
+	dn: cn=SSL,cn=Configuration
+	changetype: modify
+	add: ibm-slapdSslCipherSpec
+	ibm-slapdSslCipherSpec: TLS_RSA_WITH_AES_256_CBC_SHA256
+	-
+	add: ibm-slapdSslCipherSpec
+	ibm-slapdSslCipherSpec: TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384
+	-
+	add: ibm-slapdSslCipherSpec
+	ibm-slapdSslCipherSpec: TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+	-
+	add: ibm-slapdSslCipherSpec
+	ibm-slapdSslCipherSpec: TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+	```
+
+2. To execute the LDIF file, use the following command:
+
+	```bash
+	idsldapmodify -h <host> -p <port> -D <user> -w ? -f Enable_SDS_TLS_1.2_Ciphers.ldif
+	```
 
 ## Restart server instances (admin server and SDS instance)
 
