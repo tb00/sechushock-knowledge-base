@@ -5,3 +5,4 @@ Template: toc
 */)
 
 # Security topics
+Topics related to IBM SDS security configuration and information.
