@@ -36,7 +36,7 @@ Once you have installed everything, follow the steps below.
 	
 	> - `certonly` instruct `certbot` to generate a certificate only
 	
-	> - `--manual` `certbot` can configure automatically the most common webservers, but unfortunately there is no out of box Liberty support, therefore we need to do it manually
+	> - `--manual` certbot can configure automatically the most common webservers, but unfortunately there is no out of box Liberty support, therefore we need to do it manually
 	
 	> - `--preferred-challenges http-01` the http-01 domain validation method will be used A special file will be required to be placed under your server which need to be reachable by Let's Encrypt
 	
