@@ -3,5 +3,5 @@ Title: Asset Database
 Description: Asset DB related configations.
 Template: toc
 */)
-# X-Force
+# Asset Database
 This section contains information and tutorials about QRadar's asset database.
