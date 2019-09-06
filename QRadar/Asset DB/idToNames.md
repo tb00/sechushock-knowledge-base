@@ -7,7 +7,7 @@ Template: index
 
 # Resolving software and operating system identifiers to names
 
-When using QRadar's API to get asset data, in the operating system filead and in other software related attributes of the returned assets, only an identifier is returned. You can observe an attribute in the JSON like this:
+When using QRadar's API to get asset data, in the operating system field and in other software related attributes of the returned assets, only an identifier is returned. You can observe an attribute in the JSON like this:
 ```
 {
   "last_reported": 1566479972310,
