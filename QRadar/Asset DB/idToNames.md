@@ -29,7 +29,7 @@ productvariant.productvendorvariantid=productvendorvariant.id and
 q_catalog.productversionvariant.id=productvariant.productversionvariantid and 
 q_catalog.productversion.id=q_catalog.productversionvariant.productversionid"
 ```
-This will spit out all entries, which is it is a good idea to put it into a file. Or if you want to resolve just a specific id, e.g. 76030, just add one more where clause:
+This will spit out all entries, it is a good idea to put it into a file. Or if you want to resolve just a specific id, e.g. 76030, just add one more where clause:
 ```sql
 psql -U qradar -c "select q_catalog.productvariant.id as osid, q_catalog.productvendorvariant.variant, 
 q_catalog.productnamevariant.variant, q_catalog.productversionvariant.variant, q_catalog.productversion.major, 
@@ -41,3 +41,5 @@ q_catalog.productversionvariant.id=productvariant.productversionvariantid and
 q_catalog.productversion.id=q_catalog.productversionvariant.productversionid and q_catalog.productvariant.id=76030"
 ```
 Note that this list is dynamic and specific to the installation and update level, moreover, the list expands when a VA scanner reports a not-yet-seen operating system type.
+
+The query above was tested on version 7.3.2., table structure might change without notice.
