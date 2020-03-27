@@ -1,6 +1,6 @@
 [metadata]: # (/*
 Title: Asset Database
-Description: Asset DB related configations.
+Description: Asset DB related configurations.
 Template: toc
 */)
 # Asset Database
