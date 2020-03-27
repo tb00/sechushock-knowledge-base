@@ -3,5 +3,5 @@ Title: DSMs
 Description: DSM related experiences.
 Template: toc
 */)
-# DSms
+# DSMs
 This section contains information and tutorials about QRadar's DSMs.
