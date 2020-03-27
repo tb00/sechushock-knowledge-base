@@ -7,7 +7,7 @@ Template: index
 
 # Testing polling type log sources
 
-Log sources using syslog are very easy to test in QRadar. However, there are some device types that have only polling type (or file based) protocols as configuration options. Among others Amazon AWS, IBM BigFix, IBM MaaS360, Cisco IPS are such examples. For these, firing a syslog event with the same format and the same logsourceid in the header is useless, because the logsourceconfiguration will not match.
+Log sources using syslog are very easy to test in QRadar. However, there are some device types that have only polling type (or file based) protocols as configuration options. Among others, Amazon AWS, IBM BigFix, IBM MaaS360, Cisco IPS are such examples. For these, firing a syslog event with the same format and the same logsourceid in the header is useless, because the log source configuration will not match.
 
 The following workaround can be applied to generate test syslog events for these log sources. This is to be used only in test environments (you don't want to litter your production system with test events anyway).
 
@@ -36,16 +36,16 @@ insert into sensordeviceprotocols values(361,0,1111,'f');
 ```
 Here, the third value is just a unique identifier, whereas the last indicates that this is undocumented.
 
-Now, if you go back to QRadar, and add try to add a new log source of your selected type, in the drop-down menu a new item appears: `Syslog (Undocumented)`. After this all you need is to provide a logsourceid and use the same id in your syslog header when sending in your test events.
+Now, if you go back to QRadar UI, and try to add a new log source of your selected type, in the drop-down menu a new item appears: `Syslog (Undocumented)`. Select this, and all you need is to provide a logsourceid and save the new log source. You must use the same id as you provided here in your syslog header when sending in your test events.
 
-After these changes you need to restart the eventprocessing service. I did
+After these changes, you need to restart the eventprocessing service. I did
 ```
 service hostcontext restart
 ```
 but maybe this is an overkill.
 
 
-Hint: If you want that the test events look like they come from an existing real log source of the same type, you need to create a new log source of the same type, but with the new `Syslog (Undocumented)` protocol configuration. When creating this, use the same logsourceid as you have in the real log source and make sure that the parsing order prefers the real log source. This way the test log source will never receive any events, all your test events will seem to belong to the real log source.
+Hint: If you want that the test events look like they come from an existing real log source of the same type, you need to create a new log source of the same type, but with the new `Syslog (Undocumented)` protocol configuration. When creating this, use the same logsourceid as you have in the real log source and make sure that the parsing order prefers the real log source. This way the test log source will never receive any events, all your test events will seem to belong to your original log source.
 
 Here is the list of log sources for which this workaround should come handy:
 - AhnLab Policy Center APC
