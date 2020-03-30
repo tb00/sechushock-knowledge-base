@@ -51,10 +51,9 @@ Here is the list of log sources for which this workaround should come handy:
 - AhnLab Policy Center APC
 - Akamai KONA
 - Amazon AWS CloudTrail
-- Anomaly Detection Engine
- - Box
- - Cisco Cloud Web Security
- - Cisco Identity Services Engine
+- Box
+- Cisco Cloud Web Security
+- Cisco Identity Services Engine
 - Cisco Intrusion Prevention System (IPS)
 - Fasoo Enterprise DRM
 - Flow Classification Engine
