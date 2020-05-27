@@ -8,13 +8,13 @@ Product: Red Hat OpenShift Platform v 4.4.3
 Template: index
 */)
 
-# Install and configure Red Hat OpenShift Cloud Platform 4.2.18 in restricted network environment on bare metal servers
+# Install and configure Red Hat OpenShift Cloud Platform 4.4.3 in restricted network environment on bare metal servers
 
 In this tutorial, I'll show you how to install OpenShift platform on a separated network environment (no internet connection) using bare metal (virtual) servers hosted on ESXi 6.7.
 
 # Prerequisites
 
-- A working ESXi environment: `10.109.10.101`
+- A working ESXi environment (my ESXi host): `10.109.10.101`
 - Uploaded ISO files to ESXi datastore (see Resources)
 
 ## Network
@@ -74,8 +74,8 @@ In this setup, I will use a 3 master - 3 worker pods setup. The list below shows
 Download the following files and resources:
 
 - Red Hat Enterprise Linux x86_64 7.5 Server installer (`*.iso`)
-- Red Hat Enterprise Linux CoreOS x86_64 4.2.18 boot file (`*.iso`)
-- Red Hat Enterprise Linux CoreOS x86_64 4.2.18 Metal BIOS Raw file (`*.gz`)
+- Red Hat Enterprise Linux CoreOS x86_64 4.4.3 boot file (`*.iso`)
+- Red Hat Enterprise Linux CoreOS x86_64 4.4.3 Metal BIOS Raw file (`*.gz`)
 - OpenShift4 Client Tools (Linux binaries)
 - Pull Secret (JSON file)
 
