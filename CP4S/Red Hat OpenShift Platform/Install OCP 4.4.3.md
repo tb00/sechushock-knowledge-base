@@ -23,7 +23,7 @@ I will use a dedicated network for this installation. The subnet is: `10.109.200
 
 ## Machines
 
-In this setup, I will use a 3 master - 2 worker pod setup. The list below shows all the machines I will create and configure. Yeah, quite lot...
+In this setup, I will use a 3 master - 3 worker pods setup. The list below shows all the machines I will create and configure. Yeah, quite lot...
 
 - **DNS**
 	- Hostname: `dns.cp4s.sechu.ibm`
@@ -618,11 +618,13 @@ I will use a minimal RHEL 7.5 for this. I assume the minimal RHEL 7.5 is install
 		    mode tcp
 		    server w1 w1.cp4s.sechu.ibm:80 check
 		    server w2 w2.cp4s.sechu.ibm:80 check
+		    server w3 w3.cp4s.sechu.ibm:80 check
 		
 		backend ocp4-router-https
 		    mode tcp
 		    server w1 w1.cp4s.sechu.ibm:443 check
 		    server w2 w2.cp4s.sechu.ibm:443 check
+		    server w3 w3.cp4s.sechu.ibm:80 check
 	```
 
 7. Enable rsyslog by uncommenting the following two lines in file `/etc/rsyslog.conf`:
