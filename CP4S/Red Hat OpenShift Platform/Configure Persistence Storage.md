@@ -339,21 +339,24 @@ Server details:
 	iqn.<current year>-<current-month>.<cluster domain>:ocp-cluster.<ocp cluster id>
 	```
 
-	My final IQNs:
+	My final IQN:
 	
 	* Cluster: `iqn.2020-05.cp4s.sechu.ibm:ocp.cluster.ef902b98-e4f0-4c81-9f24-d800d75b5dca`
-	* Master 1: `iqn.1994-05.com.redhat:3693ca3df126`
-	* Master 2: `iqn.1994-05.com.redhat:363217bb5538`
-	* Master 3: `iqn.1994-05.com.redhat:766a4711d4b6`
-	* Worker 1: `iqn.1994-05.com.redhat:c8112cd26213`
-	* Worker 2: `iqn.1994-05.com.redhat:413af38cf8b0`
-	* Worker 3: `iqn.1994-05.com.redhat:7c3fc3a53d4`
 
 15. Connect to all of your nodes (masters and workers) using SSH and gather the IQN addresses by executing the following command:
 
 	```bash
 	cat /etc/iscsi/initiatorname.iscsi
 	```
+	
+	My nodes:
+	
+	* Master 1: `iqn.1994-05.com.redhat:3693ca3df126`
+	* Master 2: `iqn.1994-05.com.redhat:363217bb5538`
+	* Master 3: `iqn.1994-05.com.redhat:766a4711d4b6`
+	* Worker 1: `iqn.1994-05.com.redhat:c8112cd26213`
+	* Worker 2: `iqn.1994-05.com.redhat:413af38cf8b0`
+	* Worker 3: `iqn.1994-05.com.redhat:7c3fc3a53d4`
 
 
 16. Create ACL for all the initiator IQN names on the target :
