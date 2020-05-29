@@ -1,4 +1,4 @@
-metadata]: # (/*
+[metadata]: # (/*
 Title: Configure LDAP as Identity Provider for OCP
 Description: Configuration guide for demo / lab environment purposes, not for production.
 Date: 2020-05-29
