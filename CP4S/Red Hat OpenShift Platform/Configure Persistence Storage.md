@@ -449,7 +449,8 @@ Server details:
 	    targetPortal: '10.109.200.10:3260'
 	    fsType: ext4
 	    readOnly: false
-	    initiatorName: 'iqn.2020-05.cp4s.sechu.ibm:ocp.cluster.ef902b98-e4f0-4c81-9f24-d800d75b5dca'	```
+	    initiatorName: 'iqn.2020-05.cp4s.sechu.ibm:ocp.cluster.ef902b98-e4f0-4c81-9f24-d800d75b5dca`
+	```
 	
 	Where:
 	
