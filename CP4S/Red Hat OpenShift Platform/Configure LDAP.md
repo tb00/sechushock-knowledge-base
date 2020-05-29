@@ -139,7 +139,7 @@ I have created the following directory server content, sample in `ldif` format:
 	        bindPassword:
 	          name: ldap-secret
 	        insecure: true
-	        url: "ldap://ldap.cp4s.sechu.ibm:389/o=ibm,c=hu?uid?"
+	        url: "ldap://ldap.cp4s.sechu.ibm:389/o=ibm,c=hu?uid"
 	```
 	
 	Where:
@@ -147,7 +147,7 @@ I have created the following directory server content, sample in `ldif` format:
 	> - `type`: LDAP
 	> - `bindDN`: is the user in the LDAP to be able to bind
 	> - `bindPassword`: the reference name `ldap-secret` you created in step 1
-	> - `url`: RFC 2205 LDAP URL. the format: `ldap(s)://<ldap hostname>:<ldap port>/<base DN>?<attribute>?<scope>?<filter>`
+	> - `url`: RFC 2205 LDAP URL. The format: `ldap(s)://<ldap hostname>:<ldap port>/<base DN>?<attribute>?<scope>?<filter>`
 	
 4. Create the configuration resource:
 
