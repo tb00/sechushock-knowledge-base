@@ -924,6 +924,14 @@ I will use a minimal RHEL 7.5 for this. I assume the minimal RHEL 7.5 is install
 	cat /root/.ssh/id_rsa.pub
 	```
 	
+	and if you don't have a key until now, you can generate one with the following command:
+
+	```bash
+	ssh-keygen
+	```
+	
+	this will place the file mentioned before under the `<user_root>/.ssh/id_rsa.pub`
+	
 	To view the content of your certificate:
 
 	```bash
