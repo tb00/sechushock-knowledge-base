@@ -1,10 +1,10 @@
 [metadata]: # (/*
 Title: Install Red Hat OpenShift Platform 4.3.24 in disconnected network environment on bare metal VMs
 Description: Installation guide for demo / lab environment purposes, not for production.
-Date: 2020-05-27
+Date: 2020-06-07
 Author: Tamas Bures
-Modified: 2020-05-27
-Product: Red Hat OpenShift Platform v 4.4.24
+Modified: 2020-06-07
+Product: Red Hat OpenShift Platform v 4.3.24
 Template: index
 */)
 
