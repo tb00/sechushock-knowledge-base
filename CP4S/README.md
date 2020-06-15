@@ -1,5 +1,5 @@
 [metadata]: # (/*
-Title: Red Hat OpenShift Platform / IBM Cloud Pak for Security
+Title: OpenShift / CP4S
 Description: All documents related to Red Hat OpenShift Platform / IBM Cloud Pak for Security products.
 Template: toc
 */)
