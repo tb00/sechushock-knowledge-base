@@ -22,7 +22,7 @@ env:
             - name: NO_PROXY
               value: isc-openwhisk-openwhisk-controller
 ```
-Here the `NO_PROXY` part is also important. So, the workaround is to copy the original `.yaml` of the job, create a new job with the same config, but with the proxy variables added. [Here](./isc-openwhisk-openwhisk-install-packages.yaml) is a working example of the file. Running the job will recreate the failing pods.
+Here the `NO_PROXY` part is also important. So, the workaround is to copy the original `.yaml` of the job, create a new job with the same config, but with the proxy variables added. [Here](https://sechushock.com/assets/isc-openwhisk-openwhisk-install-packages.yaml) is a working example of the file. Running the job will recreate the failing pods.
 
 After this, there is yet another component in the pod, which needs its own proxy config: the `npm` installer. Here, you need to run the `npm set proxy <proxy_address>` command. The simplest for us was to get a pod terminal and simply run this command there. This is of course lives only for the life-time of the pod, but this was simple and good enough, because it is a one-time run during the install. So, find the pod with name `isc-openwhisk-openwhisk-install-packages-xxxxx` and run the above inside its terminal.
 
