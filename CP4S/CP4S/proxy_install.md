@@ -15,7 +15,7 @@ When installing (IBM Entitled Registry version) CP4S v1.3.0 on OCP 4.3.24 throug
 Anyway, there are two places where the install stucks due to this issue. First, there is a job with name `isc-openwhisk-openwhisk-install-packages` which eventually fails due to unsuccessful trials. This job must be recreated with the environment variables that set your proxy. Here is an example snippet of the config:
 ```
 env:
-			- name: HTTP_PROXY
+            - name: HTTP_PROXY
               value: '10.109.10.254:3128'
             - name: HTTPS_PROXY
               value: '10.109.10.254:3128'
