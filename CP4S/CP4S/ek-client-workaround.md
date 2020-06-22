@@ -10,8 +10,6 @@ Template: index
 
 # Installation workaround when elastic search pods hang
 
-## Introduction
-
 When installing (IBM Entitled Registry version) CP4S v1.3.0 on OCP 4.3.24 we encountered the sympthoms as described [here](https://www.ibm.com/support/knowledgecenter/SSTDPP_1.3.0/cp4s_v1r3/docs/security-pak/issue_elastic_pods.html), i.e. the pod with name `ibm-dba-ek-isc-cases-elastic-ibm-dba-ek-client-xxxxxxxxxx-xxxxx` was stuck in state ContainersNotReady. Looking at the logs it is filled with entries like this:
 ```
 [ibm-dba-ek-isc-cases-elastic-ibm-dba-ek-client-xxxxxxxxxx-xxxxx] Authentication finally failed for admin from...
