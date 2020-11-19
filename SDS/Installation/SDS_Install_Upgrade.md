@@ -39,7 +39,7 @@ Template: index
 4. Mounting IBM SDS iso file
 
 	```bash
-	mount -o loop <path to mount, i.e.: /mnt> <path to ISO>/sds64-linux-x86-64.iso
+	mount -o loop <path to ISO>/sds64-linux-x86-64.iso <path to mount, i.e.: /mnt>
 	```
 
 5. Adjust the RHEL kernel parameters to avoid DB2 errors when creating SDS instance. Add or modify the `kernel.shmmax` parameter and define a value to `3221225472` in `/etc/sysctl.conf` file
