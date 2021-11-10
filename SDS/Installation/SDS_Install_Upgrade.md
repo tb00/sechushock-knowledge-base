@@ -160,7 +160,7 @@ Command: rm -rf /home/admin/updates/im_188
 	    <data key='user.use.existing.db2.installpath,com.ibm.security.directoryserver.v64' value='/opt/ibm/db2/V10.5'/>
 	    <data key='user.use.existing.db2,com.ibm.security.directoryserver.v64' value='true'/>
 	    <data key='user.gskit.executable.path,com.ibm.security.directoryserver.v64' value='/mnt/ibm_gskit'/>
-	    <data key='user.use.existing.gskit,com.ibm.security.directoryserver.v64' value='true'/>
+	    <data key='user.use.existing.gskit,com.ibm.security.directoryserver.v64' value='false'/>
 	    <data key='user.jdk.executable.path,com.ibm.security.directoryserver.v64' value='/mnt/ibm_jdk/6.0.16.2-ISS-JAVA-LinuxX64-FP0002.tar'/>
 	  </profile>
 	  <install>
@@ -181,7 +181,7 @@ Command: rm -rf /home/admin/updates/im_188
 5. Execute the following command to silently install SDS with the response file
 	
 	```bash
-	./imcl input <path to response file >/SDSInstall-Response.xml -acceptLicense -showProgess
+	./imcl input <path to response file >/SDSInstall-Response.xml -acceptLicense -showProgress
 	```
 	
 6. Once the process finished, you have an installed IBM SDS with the following versions:
