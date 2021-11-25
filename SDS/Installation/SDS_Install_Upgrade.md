@@ -32,7 +32,7 @@ Template: index
 		compat-db.x86_64 gtk2.i686 gtk2.x86_64 gtk2-engines.x86_64 libXp.i686 libXp.x86_64 libXmu.i686 \
 		libXmu.x86_64 libXtst.i686 libXtst.x86_64 elfutils.x86_64 elfutils-libs.i686 elfutils-libs.x86_64 \
 		pam.i686 pam.x86_64 rpm-build.x86_64 libXft.i686 libXft.x86_64 libstdc++.i686 libstdc++.x86_64 \
-		ksh.x86_64  libgcc.i686 libgcc.x86_64 libcyanberra-gtk2.i686 libcanberra-gtk2.x86_64 \
+		ksh.x86_64  libgcc.i686 libgcc.x86_64 libcanberra-gtk2.i686 libcanberra-gtk2.x86_64 \
 		PackageKit-gtk3-module PackageKit-gtk3-module.i686
 	```
 	
