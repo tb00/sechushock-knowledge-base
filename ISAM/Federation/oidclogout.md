@@ -125,6 +125,7 @@ Next, we create a chain instance:
 ![Chain 3](./chain3.png "STS Chain Config 3")
  
 Note 1: Singing the token is mandatory by specification. All the other JWT attributes will be set from script.
+
 Note 2: In a production system use a dedicated key for token signing.
 
 ## Create an endpoint that triggers the logout flow
