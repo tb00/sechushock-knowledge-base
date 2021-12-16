@@ -9,7 +9,7 @@ Template: index
 */)
 # Enable peer to peer replication over TLS using idsldapreplcfg
 
-In this short guide we will show you how to enable peer to peer (master-master) replication on an existing environment.
+In this short guide we will show you how to enable peer to peer (master-master) replication on an existing environment using the `idsldapreplcfg` utility. This way manual LDIF edits are not required.
 
 In this guide the following prerequisite steps are assumed:
 
