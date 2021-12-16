@@ -107,7 +107,7 @@ We will use this chain from the script STS client. The simplest option is to use
  
 We name our template as `OIDC Logout Token`.
 
-![Chain Template](./chainTemplate.png "Logout JWT Chain Template")
+![Chain Template](/assets/chainTemplate.png "Logout JWT Chain Template")
  
 Next, we create a chain instance:
  - Name: OIDC_Logout
@@ -121,9 +121,9 @@ Next, we create a chain instance:
  - JWT Signing / Certificate Database: rt_profile_keys
  - JWT Signing / Certificate Label: server
  
-![Chain 1](./chain1.png "STS Chain Config 1")
-![Chain 2](./chain2.png "STS Chain Config 2")
-![Chain 3](%assets_url%/chain3.png "STS Chain Config 3")
+![Chain 1](/assets/chain1.png "STS Chain Config 1")
+![Chain 2](/assets/chain2.png "STS Chain Config 2")
+![Chain 3](/assets/chain3.png "STS Chain Config 3")
  
 Note 1: Singing the token is mandatory by specification. All the other JWT attributes will be set from script.
 
@@ -266,14 +266,14 @@ success.endPolicyWithoutCredential();
 
 We need to create a new InfoMap authentication mechanism using the mapping rule above. We use the attributes as follows. Note that we don't need a template page.
 
-![InfoMap 1](./auth1.png "InfoMap Config 1")
-![InfoMap 2](./auth2.png "InfoMap Config 2")
+![InfoMap 1](/auth1.png "InfoMap Config 1")
+![InfoMap 2](/assets/auth2.png "InfoMap Config 2")
 
 ### Create an authentication policy
 
 To be able to trigger the mechanism, we need an authentication policy. Our new authentication policy simply looks like:
 
-![AuthPolicy](./auth3.png "AuthPolicy Config")
+![AuthPolicy](/assets/auth3.png "AuthPolicy Config")
 
 Having this, we have a logout URL (our AAC junction is `/demo`): `/demo/sps/apiauthsvc?PolicyId=urn:ibm:security:authentication:asf:oidc:bclogout`
 
@@ -300,6 +300,7 @@ Edit the template file `C/oauth20/metadata.json` and add the following 3 lines:
 ```
 
 Note 1: The `backchannel_logout_trigger_uri` is not part of the specification, but we find it useful. 
+
 Note 2: In our case `@POC_PREFIX@@OAUTH_DEFINITION@` is equal to `/demo/testOIDC`. The value you set for `backchannel_logout_trigger_uri` must match the logout trigger URL as defined by the HTTP transformation or the authentication policy address.
 
 
