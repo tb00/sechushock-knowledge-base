@@ -1,7 +1,8 @@
 [metadata]: # (/*
 Title: Implementing OIDC back-channel logout on ISAM/ISVA
 Author: László Czap
-Date: 2021-12-20
+Date: 2021-12-16
+Modified: 2021-12-16
 Template: index
 */)
 
