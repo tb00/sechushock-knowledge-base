@@ -123,7 +123,7 @@ Next, we create a chain instance:
  
 ![Chain 1](./chain1.png "STS Chain Config 1")
 ![Chain 2](./chain2.png "STS Chain Config 2")
-![Chain 3](./chain3.png "STS Chain Config 3")
+![Chain 3](%assets_url%/chain3.png "STS Chain Config 3")
  
 Note 1: Singing the token is mandatory by specification. All the other JWT attributes will be set from script.
 
