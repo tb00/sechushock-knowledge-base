@@ -121,9 +121,9 @@ Next, we create a chain instance:
  - JWT Signing / Certificate Database: rt_profile_keys
  - JWT Signing / Certificate Label: server
  
-![Chain 1](/assets/chain1.png "STS Chain Config 1")
-![Chain 2](/assets/chain2.png "STS Chain Config 2")
-![Chain 3](/assets/chain3.png "STS Chain Config 3")
+ <img src="/assets/chain1.png" width="50%"/>
+ <img src="/assets/chain2.png" width="50%"/>
+ <img src="/assets/chain3.png" width="50%"/>
  
 Note 1: Singing the token is mandatory by specification. All the other JWT attributes will be set from script.
 
