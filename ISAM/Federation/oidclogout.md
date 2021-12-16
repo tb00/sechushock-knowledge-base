@@ -107,7 +107,7 @@ We will use this chain from the script STS client. The simplest option is to use
  
 We name our template as `OIDC Logout Token`.
 
-![Chain Template](/assets/chainTemplate.png "Logout JWT Chain Template")
+<img src="/assets/chainTemplate.png" width="50%"/>
  
 Next, we create a chain instance:
  - Name: OIDC_Logout
@@ -266,14 +266,14 @@ success.endPolicyWithoutCredential();
 
 We need to create a new InfoMap authentication mechanism using the mapping rule above. We use the attributes as follows. Note that we don't need a template page.
 
-![InfoMap 1](/auth1.png "InfoMap Config 1")
-![InfoMap 2](/assets/auth2.png "InfoMap Config 2")
+<img src="/assets/auth1.png" width="50%"/>
+<img src="/assets/auth2.png" width="50%"/>
 
 ### Create an authentication policy
 
 To be able to trigger the mechanism, we need an authentication policy. Our new authentication policy simply looks like:
 
-![AuthPolicy](/assets/auth3.png "AuthPolicy Config")
+<img src="/assets/auth3.png" width="50%"/>
 
 Having this, we have a logout URL (our AAC junction is `/demo`): `/demo/sps/apiauthsvc?PolicyId=urn:ibm:security:authentication:asf:oidc:bclogout`
 
