@@ -35,7 +35,8 @@ You can verify replication is working between the two servers by issuing the fol
 
 	```bash
 	/opt/IBM/ldap/V6.4/bin/idsldapsearch -h server1.hu.ibm.com -p 389 -D cn=root -w P@ssw0rd -b "" -s sub objectclass=ibm-replicationAgreement ibm-replicationState ibm-replicationPendingChangeCount ibm-replicationfailedchanges ibm-replicationfailedchangecount
-	
+	```
+	```bash
 	/opt/IBM/ldap/V6.4/bin/idsldapsearch -h server2.hu.ibm.com -p 389 -D cn=root -w P@ssw0rd -b "" -s sub objectclass=ibm-replicationAgreement ibm-replicationState ibm-replicationPendingChangeCount ibm-replicationfailedchanges ibm-replicationfailedchangecount
 	```
 Both commands should report that `ibm-replicationState` is `ready`, `ibm-replicationPendingChangeCount` and `ibm-replicationfailedchangecount` shoud both be `0`.
