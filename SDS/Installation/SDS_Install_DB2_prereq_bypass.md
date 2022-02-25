@@ -23,3 +23,5 @@ touch /opt/ibm/ldap/V6.4/install/IBMLDAP_INSTALL_SKIPDB2REQ
 ```
 
 After this just try running the installation again, you shouldn't see any DB2-related errors anymore.
+
+There's one limitation with this method, after the installation completes, the DB2 version and path must be set manually in the *ldapdb.properties* file. See: https://www.ibm.com/docs/en/sdse/6.4.0?topic=configuring-updating-ldapdbproperties-file-manually 
