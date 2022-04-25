@@ -11,18 +11,23 @@ Template: index
 
 ## Introduction
 
-In this short guide we will show you how to move an ISIM deployment to new hosts with different hostnames while maintaining existing product version, configuration and middleware components. This method is fairly error-prone due to the large number of manualy steps, but it avoids having to use the ISIM 6.0 installer, which doesn't support newer operating systems.
+In this short guide we will show you how to move an ISIM deployment to new hosts with different hostnames while maintaining existing product version, configuration, middleware components, and also custizmation such as workflow and script extensions. The objective is to provide a **zero downtime migration** of a **highly customized clustered deployment**, avoiding as much as possible any intermediate state which would involve unsupported versions of middleware or other components.
+
+This method is fairly advanced and includes large number of manualy steps, but it avoids complications which are present when following the official migration path, such as:
+- having to use the ISIM 6.0.0.0 installer, which doesn't support newer operating systems
+- having to apply a serier of fixpacks, which may override customization and result a non-functioning deployment in the case of a highly customized environment
+- having to apply a phased approach with significant downtime and intermediate steps on non-supported operating systems and middleware
 
 In this guide the following prerequisites were assumed:
 
-- These steps were used to move an ISIM 6.0.22 clustered deployment from Windows Server 2008 nodes to Windows Server 2016. The methodology should be similar in other cases, though you mileage may vary. It is ***not recommended*** to move between Linux and Windows this way.
+- These steps were used to move an ISIM 6.0.22 clustered deployment from Windows Server 2008 nodes to Windows Server 2016. The methodology should be similar in other cases, though you mileage may vary. It is **not tested to move between Linux and Windows this way, further steps may potentially be needed in that case**.
 - The middleware components (SDS and DB2) are not in scope of this guide, it is assumed that they remain completely unchanged (same hostname, credentials, SSL certificates, etc.).
 - There's a load balancer in front of the WebSphere instances hosting ISIM.
 
-In this guide only those steps will be explained in detail where it’s critical that they be executed in a particular way, or the value of some parameters must be set to some specific values. Detailing basic tasks is beyond the scope of this guide (e.g. installing WebSphere Application Server binaries).
+As a guide intended for advanced readers, detailing basic tasks (e.g. installing WebSphere Application Server binaries) is beyond the scope. Only those steps will be explained in detail where it’s critical that they are executed in a particular order or particular way with specific parameters set to certian values.
 
 ## WebSphere application server
-This section is applicable for the WebSphere Application Server (WAS) clusters where the ISIM application was deployed.
+This section is applicable to the WebSphere Application Server (WAS) clusters where the ISIM application was deployed.
 
 These steps can handle fixpack level differences between the old and new WAS versions (e.g. 8.5.5.10 -> 8.5.5.20) but they are not suitable for changing major versions (8.5.5 -> 9.0.5).
 
@@ -40,6 +45,9 @@ In this section the following macros are used to refer to common folder paths, p
 |WAS_ADMIN_PASSWORD|WebSphere administrative user’s password|
 |CELL_NAME|The name of the WebSphere cell|
 
+TODO disclaimer to backup etc.
+TODO describe overall choreography: when to add members, when to remove, how to cut over, etc.
+
 ### Deployment Manager
 
 1. Prepare a new dedicated host for the new Deployment Manager with adequate disk space and a supported operating system.
@@ -48,7 +56,7 @@ In this section the following macros are used to refer to common folder paths, p
 
 3. Install a version of WebSphere Application Server that is supported by ISIM on the new Deployment Manager host.
 
-**Important!: Make sure to install WebSphere Application Server to the same directory where it’s installed on the old node. This path is referenced in several of ISIM’s configuration files, so it must be identical between the old and new nodes.**
+ **Important! Make sure to install WebSphere Application Server to the same directory where it’s installed on the old node. This path is referenced in several of ISIM’s configuration files, so it must be identical between the old and new nodes.**
 
 4. If in step 3. you installed a different WAS version from the existing one stop all WebSphere processes on the old Deployment Manager node, then apply the fix pack to match the version on the new node, and finally restart the Deployment Manager. Log in to the WebSphere Administrative Console and verify that the Deployment Manager is working, the cluster nodes are synchronized and running.
 
@@ -62,26 +70,25 @@ Provide the path with the `{output_file}` parameter where the configuration back
 
 7. On the new Deployment Manager node create a new Deployment Manager Profile.
 
-**Important!: Make sure to use the exact same profile name and profile directory as on the old node when creating the profile. Also make sure to provide the same node name for the Deployment Manager as on the old node, and use the name of the existing cell during profile creation, but use the hostname of the new machine.**
+ **Important! Make sure to use the exact same profile name and profile directory as on the old node when creating the profile. Also make sure to provide the same node name for the Deployment Manager as on the old node, and use the name of the existing cell during profile creation, but use the hostname of the new machine.**
 
-For example:
+ For example:
 
-<img src="/assets/dmgr_profile_create.png" width="50%"/>
+ <img src="dmgr_profile_create.png" width="50%"/>
 
+ **Use the same administrative username and password from the old node.**
 
-**Use the same administrative username and password from the old node.**
+ Choose to run the Deployment Manager as a service based on the settings of the old node.
 
-Choose to run the Deployment Manager as a service based on the settings of the old node.
+ The rest of the settings don’t make a difference, they will be overwritten with the configuration from the old Deployment Manager during the configuration backup restore step.
 
-The rest of the settings don’t make a difference, they will be overwritten with the configuration from the old Deployment Manager during the configuration backup restore step.
-
-**Once the profile is created do not start the Deployment Manager yet.**
+ **Once the profile is created do not start the Deployment Manager yet.**
 
 8. Restore the configuration backup created in a previous step into the newly created profile with the following command:
 ```bash
 {DMGR_PROFILE_HOME}\bin\restoreConfig.bat {input_file} -nostop
 ```
-Where `{input_file}` points to the configuration backup .zip archive.
+ Where `{input_file}` points to the configuration backup .zip archive.
 
 9. Locate the `{DMGR_PROFILE_HOME}\config\cells\{cell_name}\nodes\{dmgr_node_name}\serverindex.xml` file and replace every occurrence of the hostname of the old Deployment Manager node with the hostname of the new one.
 
@@ -89,9 +96,11 @@ Where `{input_file}` points to the configuration backup .zip archive.
 
 11. The new Deployment Manager will present the SSL certificate of the old one (due to the restored configuration backup). Replace this certificate if necessary.
 
-With these steps completed the Deployment Manager was successfully moved to the new node.
+ With these steps completed the Deployment Manager was successfully moved to the new node.
 
 ### ApplicationCluster and MessagingCluster members
+
+To add a new member node to the WAS cluster:
 
 1. Prepare a new dedicated host for the new cluster member with adequate disk space and a supported operating system.
 
@@ -99,13 +108,13 @@ With these steps completed the Deployment Manager was successfully moved to the 
 
 3. Install a version of WebSphere Application Server that is supported by ISIM on the new cluster member host.
 
-**Important!: Make sure to install WebSphere Application Server to the same directory where it’s installed on the old node. This path is referenced in several of ISIM’s configuration files, so it must be identical between the old and new nodes.**
+ **Important! Make sure to install WebSphere Application Server to the same directory where it’s installed on the old node. This path is referenced in several of ISIM’s configuration files, so it must be identical between the old and new nodes.**
 
 4. Create a custom profile and federate it to the new Deployment Manager.
 
-**Important!: Make sure to use the same profile name and profile directory as the old nodes.**
+ **Important! Make sure to use the same profile name and profile directory as the old nodes.**
 
-The profile creation tool will generate self-signed SSL certificates for the node, if this is not acceptable import trusted certificates during profile creation or later using the Administrative Console.
+ The profile creation tool will generate self-signed SSL certificates for the node, if this is not acceptable import trusted certificates during profile creation or later using the Administrative Console.
 
 5. Log in to the Administrative Console and verify that the new node is available and synchronized.
 
@@ -113,8 +122,7 @@ The profile creation tool will generate self-signed SSL certificates for the nod
 
 7. Only configuration items defined with a cluster scope will be automatically moved to the new node. Any other configurations must be propagated by hand (e.g. JVM memory settings, JVM arguments, modifications to the soap.client.props file, etc.).
 
-8. Note: at this point the ISIM application is not yet fully installed on this host, to finish configuring it see the next sections.
-
+ **Note:** At this point the ISIM application is not yet fully installed on this host, to finish configuring it see the next sections.
 
 To remove an old member node from the WAS cluster:
 
@@ -140,56 +148,56 @@ In this section the following macros are used to refer to common folder paths, p
 |WAS_ADMIN_PASSWORD|WebSphere administrative user’s password|
 |CELL_NAME|The name of the WebSphere cell|
 
-**Important!: When copying files from the old nodes to the new nodes make sure to copy from Deployment Manager node to Deployment Manager node, from Application cluster member node to Application cluster member node and from Messaging cluster member node to Messaging cluster Member node.**
+**Important! When copying files from the old nodes to the new nodes make sure to copy from Deployment Manager node to Deployment Manager node, from Application cluster member node to Application cluster member node and from Messaging cluster member node to Messaging cluster Member node.**
 
 1. Copy any customized files placed in the profile directory from the old node to the new one (`{CUSTOM_PROFILE_HOME}\installedApps\{CELL_NAME}\ITIM.ear\`).
 
-2. Any modifications to the web.xml must be copied manually to the new node (`{CUSTOM_PROFILE_HOME}\installedApps\{CELL_NAME}\ITIM.ear\itim_console.war\WEB-INF\web.xml`).
+2. Any prior customization to the `web.xml` file must be repeated manually to the new node (`{CUSTOM_PROFILE_HOME}\installedApps\{CELL_NAME}\ITIM.ear\itim_console.war\WEB-INF\web.xml`). Think about subforms or other customization that may or may not have been appropriately documented. It is strongly recommended to compare the files and scan for undocumented customization.
 
-3. Copy the entire `{ISIM_HOME}` directory from the old node to the new one, and make the following modifications to configuration files.
+3. Copy the entire `{ISIM_HOME}` directory from the old node to the new one. As the installer has never been run on the new node, but we wish to be able to install fixpacks in the future, some configuration files used by the installer/uninstaller have to be adjusted. The changes below are required for the fixpack installation and process and the uninstaller to work correctly.
 
-This list intends to be as complete as possible, so some of the files or some of the entries listed here might be missing in your environment. If the file is missing on the old node ignore it, don’t add it manually on the new node. If the file exists, but the referenced parameter was missing or empty on the old node, then don’t add it / leave it empty on the new node as well.
+  This list intends to be as complete as possible, so some of the files or some of the entries listed here might be missing in your environment. If the file is missing on the old node ignore it, don’t add it manually on the new node. If the file exists, but the referenced parameter was missing or empty on the old node, then don’t add it / leave it empty on the new node as well.
 
-- `{ISIM_HOME}\bin\DBConfig.lax`
+ - `{ISIM_HOME}\bin\DBConfig.lax`
     - `NODE_NAME`: Must be set to the WebSphere node name
 	- `SHORT_LOCAL_HOST_NAME`: Must be set to the short hostname of the node
 	- `LOCAL_HOST_IP_ADDR`: Must be set to the IP address of the node
 
-- `{ISIM_HOME}\bin\DBUpgrade.lax`
+ - `{ISIM_HOME}\bin\DBUpgrade.lax`
 	- `NODE_NAME`: Must be set to the WebSphere node name
 	- `SHORT_LOCAL_HOST_NAME`: Must be set to the short hostname of the node
 	- `LOCAL_HOST_IP_ADDR`: Must be set to the IP address of the node
 
-- `{ISIM_HOME}\bin\DeployEba.lax`
+ - `{ISIM_HOME}\bin\DeployEba.lax`
 	- `NODE_NAME`: Must be set to the WebSphere node name
 	- `SHORT_LOCAL_HOST_NAME`: Must be set to the short hostname of the node
 	- `LOCAL_HOST_IP_ADDR`: Must be set to the IP address of the node
 
-- `{ISIM_HOME}\bin\ldapConfig.lax`
+ - `{ISIM_HOME}\bin\ldapConfig.lax`
 	- `SHORT_LOCAL_HOST_NAME`: Must be set to the short hostname of the node
 	- `LOCAL_HOST_IP_ADDR`: Must be set to the IP address of the node
 
-- `{ISIM_HOME}\bin\ldapUpgrade.lax`
+ - `{ISIM_HOME}\bin\ldapUpgrade.lax`
 	- `SHORT_LOCAL_HOST_NAME`: Must be set to the short hostname of the node
 	- `LOCAL_HOST_IP_ADDR`: Must be set to the IP address of the node
 
-- `{ISIM_HOME}\bin\runConfig.lax`
+ - `{ISIM_HOME}\bin\runConfig.lax`
 	- `NODE_NAME`: Must be set to the WebSphere node name
 	- `SHORT_LOCAL_HOST_NAME`: Must be set to the short hostname of the node
 	- `LOCAL_HOST_IP_ADDR`: Must be set to the IP address of the node
 
-- `{ISIM_HOME}\bin\SetupEnrole.lax`
+ - `{ISIM_HOME}\bin\SetupEnrole.lax`
 	- `NODE_NAME`: Must be set to the WebSphere node name
 	- `SHORT_LOCAL_HOST_NAME`: Must be set to the short hostname of the node
 	- `LOCAL_HOST_IP_ADDR`: Must be set to the IP address of the node
 
-- `{ISIM_HOME}\data\enRole.properties`
+ - `{ISIM_HOME}\data\enRole.properties`
 	- `enrole.appServer.url`: Ensure that this property contains all migrated Application Cluster Members on all migrated nodes, meaning update this value in the currently migrated node and all previously migrated nodes to contain the hostname of the currently migrated node and all previously migrated ones. (e.g.: `enrole.appServer.url=corbaloc:iiop:isimhost1:9810,:isimhost2:9810`)
 
-- `{ISIM_HOME}\data\IBM Security Identity Manager.URL`
+ - `{ISIM_HOME}\data\IBM Security Identity Manager.URL`
 	- `URL`: Must be set to the local ISIM console URL (e.g.: `URL=http://isimhost:9080/itim/console`)
 
-- `{ISIM_HOME}\itimUninstallerData\installvariables.properties`
+ - `{ISIM_HOME}\itimUninstallerData\installvariables.properties`
 	- `NODE_NAME`: Must be set to the WebSphere node name
 	- `SHORT_LOCAL_HOST_NAME`: Must be set to the short hostname of the node
 	- `HTTP_TRANSPORT_HOST`: Must be set to the hostname of the node
@@ -197,7 +205,7 @@ This list intends to be as complete as possible, so some of the files or some of
 	- `LOCAL_HOST_NAME`: Must be set the long hostname of the node
 	- `LOCAL_HOST_IP_ADDR`: Must be set to the IP address of the node
 
-- `{ISIM_HOME}\itimUninstallerData\itiminstaller.properties`
+ - `{ISIM_HOME}\itimUninstallerData\itiminstaller.properties`
 	- `NODE_NAME`: Must be set to the WebSphere node name
 	- `SHORT_LOCAL_HOST_NAME`: Must be set to the short hostname of the node
 	- `LOCAL_HOST_IP_ADDR`: Must be set to the IP address of the node
@@ -208,29 +216,29 @@ This list intends to be as complete as possible, so some of the files or some of
 
 6. Create the following WebSphere variables within the new node’s scope:
 
-- `ITIM_HOME`
+ - `ITIM_HOME`
 	- Scope: The new node that was created in the previous steps
 	- Name: `ITIM_HOME`
 	- Value: `{ISIM_HOME}` (e.g.: `C:/IBM/isim`, can be copied from the existing variables of the same name, but different scopes)
 
-- `ITIM_DB_JDBC_DRIVER_PATH`
+ - `ITIM_DB_JDBC_DRIVER_PATH`
 	- Scope: The new node that was created in the previous steps
 	- Name: `ITIM_DB_JDBC_DRIVER_PATH`
 	- Value: `{ISIM_HOME}/lib/` (e.g.: `C:/IBM/isim/lib/`, can be copied from the existing variables of the same name, but different scopes)
 
 7. For the newly added cluster member(s) at `Application servers > {server_name} > Process definition > Java Virtual Machine` add `${ITIM_HOME}/data` to the classpath field, and `-Dclient.encoding.override=UTF-8` to the generic JVM arguments field. Set initial and maximum heap size to the same values as the old servers.
 
-For example:
+ For example:
 
-<img src="/assets/server_settings.png" width="50%"/>
+ <img src="server_settings.png" width="50%"/>
 
 8. Navigate to `Servers > Core Groups > DefaultCoreGroup > Policies` and click the policy name of the new application server node in the cluster. The format of the name is `itim_bus_<nodename><appserver name>_policy`.
 
-<img src="/assets/coregroup_policies.png" width="50%"/>
+ <img src="coregroup_policies.png" width="50%"/>
 
-Click `Static group servers` and add the new node to the panel on the right side labeled `Static group servers`.
+ Click `Static group servers` and add the new node to the panel on the right side labeled `Static group servers`.
 
-<img src="/assets/static_group_servers.png" width="50%"/>
+ <img src="static_group_servers.png" width="50%"/>
 
 9. Start the server(s) on the new node, and ensure that the ITIM application was started. Navigate to `Buses > itim_bus > Messaging engines`, and make sure that both engines started successfully.
 
