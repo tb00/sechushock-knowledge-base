@@ -3,7 +3,7 @@ Title: Moving ISIM deployment to new servers
 Description: Moving ISIM deployment to new servers while maintaining existing product version, configuration and middleware components
 Date: 2022-03-16
 Author: Richard Lakatos, Tibor Bősze
-Modified: 2022-03-16
+Modified: 2022-04-16
 Product: IBM Security Identity Manager 6.0.22, IBM WebSphere Application Server 8.5
 Template: index
 */)
@@ -11,20 +11,41 @@ Template: index
 
 ## Introduction
 
-In this short guide we will show you how to move an ISIM deployment to new hosts with different hostnames while maintaining existing product version, configuration, middleware components, and also custizmation such as workflow and script extensions. The objective is to provide a **zero downtime migration** of a **highly customized clustered deployment**, avoiding as much as possible any intermediate state which would involve unsupported versions of middleware or other components.
+*The client requires upgrading the full stack of a large IBM Security Identity Manager 6.0.22 cluster, that is, OS, middleware and ISIM itself, maintaining all customization and without any downtime. The current stack runs on an unsupported OS version and certain middleware components are also out of support. The official upgrade path involves significant downtime, and consists of many intermediate steps which - as many years have passed since the upgrade path was authored - yield a temporary state that is officially unsupported by now. Heavy customization is compensated by extremely light documentation :wink:. There are cases where clearly documented prerequisites and a defensive contract do not bring remedy...*
 
-This method is fairly advanced and includes large number of manualy steps, but it avoids complications which are present when following the official migration path, such as:
+This non-standard process was split into two phases: First upgrade OS and middleware of the ISIM cluster to supported versions with minimal downtime, and subsequently, upgrade ISIM itself, maintaining all the customization that has been made by third parties. This part will take the reader throught the first phase and discuss the migration of the Application Server cluster, leaving the upgrade of DB2 and LDAP out of scope.
+
+In this short guide we will show you how to move an ISIM deployment to new hosts running more recent operating system versions while maintaining existing product version, configuration, middleware components, and also customization such as workflow and script extensions. The objective is to provide a **zero downtime migration** of a **highly customized clustered deployment**, avoiding as much as possible any intermediate state which would involve unsupported versions of middleware or other components.
+
+This method is fairly advanced and includes large number of manual steps, but it avoids complications which are present when following the official migration path, such as:
 - having to use the ISIM 6.0.0.0 installer, which doesn't support newer operating systems
 - having to apply a serier of fixpacks, which may override customization and result a non-functioning deployment in the case of a highly customized environment
 - having to apply a phased approach with significant downtime and intermediate steps on non-supported operating systems and middleware
 
 In this guide the following prerequisites were assumed:
 
-- These steps were used to move an ISIM 6.0.22 clustered deployment from Windows Server 2008 nodes to Windows Server 2016. The methodology should be similar in other cases, though you mileage may vary. It is **not tested to move between Linux and Windows this way, further steps may potentially be needed in that case**.
+- These steps were used to move an ISIM 6.0.22 clustered deployment from Windows Server 2008 nodes to Windows Server 2016. The methodology should be similar in other cases, though you mileage may vary. It is **not tested to move between Windows and Linux this way, further steps may potentially be needed in that case**.
 - The middleware components (SDS and DB2) are not in scope of this guide, it is assumed that they remain completely unchanged (same hostname, credentials, SSL certificates, etc.).
 - There's a load balancer in front of the WebSphere instances hosting ISIM.
 
 As a guide intended for advanced readers, detailing basic tasks (e.g. installing WebSphere Application Server binaries) is beyond the scope. Only those steps will be explained in detail where it’s critical that they are executed in a particular order or particular way with specific parameters set to certian values.
+
+**Note:** Before executing any instruction from this guide, make sure that you have backed up your environment, are able to restore those backups and there is sufficient time and experience on your side to recover from a failed migration attempt. 
+
+## High level migration approach
+
+The migration consists of the following activities:
+
+1. Prepare a new deployment manager (with the desired OS version) for your WebSphere cluster. Stop and archive the old deployment manager.
+2. Create a new WebSphere nodes with the desired OS version. Extend your cluster to the new member nodes, apply the required configuration steps, but do not start them yet.
+3. Do not update load balancer configuration, that is, keep traffic on the old nodes only.
+4. Copy ISIM files to the new nodes, including all customization.
+5. Apply ISIM specific adjustments to the new nodes.
+6. Start new nodes and verify functionality.
+7. Update load balancer to route traffic to the new nodes.
+8. Stop and optionally archive old nodes.
+
+Note that during this process, workflow instances will not have to be cancelled or aborted, functionality is not affected, and performance penalties are also negligible if there are sufficinet hardware resources to run all new nodes and the old nodes in parallel. If the available hardware does not allow for this scenario, there may be a trade-off in performance depending on the workload, but downtime can still be avoided. In this case, the set of cluster members has to be split and migrated in iterations, which is more time consuming but will allow the required number of members to actively serve workload throughout the process in order to meet SLA. See further details on this topic at the end of this guide.
 
 ## WebSphere application server
 This section is applicable to the WebSphere Application Server (WAS) clusters where the ISIM application was deployed.
@@ -44,9 +65,6 @@ In this section the following macros are used to refer to common folder paths, p
 |WAS_ADMIN_USER|WebSphere administrative user|
 |WAS_ADMIN_PASSWORD|WebSphere administrative user’s password|
 |CELL_NAME|The name of the WebSphere cell|
-
-TODO disclaimer to backup etc.
-TODO describe overall choreography: when to add members, when to remove, how to cut over, etc.
 
 ### Deployment Manager
 
