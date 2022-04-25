@@ -56,15 +56,14 @@ TODO describe overall choreography: when to add members, when to remove, how to 
 
 3. Install a version of WebSphere Application Server that is supported by ISIM on the new Deployment Manager host.
 
- **Important! Make sure to install WebSphere Application Server to the same directory where it’s installed on the old node. This path is referenced in several of ISIM’s configuration files, so it must be identical between the old and new nodes.**
+   **Important! Make sure to install WebSphere Application Server to the same directory where it’s installed on the old node. This path is referenced in several of ISIM’s configuration files, so it must be identical between the old and new nodes.**
 
 4. If in step 3. you installed a different WAS version from the existing one stop all WebSphere processes on the old Deployment Manager node, then apply the fix pack to match the version on the new node, and finally restart the Deployment Manager. Log in to the WebSphere Administrative Console and verify that the Deployment Manager is working, the cluster nodes are synchronized and running.
 
-5. Stop the old Deployment Manager and create a full profile backup of its configuration using the following command:
+5. Stop the old Deployment Manager and create a full profile backup of its configuration using the following command with the `{output_file}` parameter pointing to where the configuration backup .zip archive should be placed (e.g.: `C:\temp\configBackup.zip`):
 ```bash
 {DMGR_PROFILE_HOME}\bin\backupConfig.bat {output_file} -nostop -profileName {DMGR_PROFILE_NAME} -username {WAS_ADMIN_USER} -password {WAS_ADMIN_PASSWORD}
 ```
-Provide the path with the `{output_file}` parameter where the configuration backup .zip archive should be placed (e.g.: `C:\temp\configBackup.zip`).
 
 6. Copy the configuration backup .zip archive to the new Deployment Manager node.
 
@@ -84,11 +83,10 @@ Provide the path with the `{output_file}` parameter where the configuration back
 
    **Once the profile is created do not start the Deployment Manager yet.**
 
-8. Restore the configuration backup created in a previous step into the newly created profile with the following command:
+8. Restore the configuration backup created in a previous step into the newly created profile with the following command where `{input_file}` points to the configuration backup .zip archive:
 ```bash
 {DMGR_PROFILE_HOME}\bin\restoreConfig.bat {input_file} -nostop
 ```
-   Where `{input_file}` points to the configuration backup .zip archive.
 
 9. Locate the `{DMGR_PROFILE_HOME}\config\cells\{cell_name}\nodes\{dmgr_node_name}\serverindex.xml` file and replace every occurrence of the hostname of the old Deployment Manager node with the hostname of the new one.
 
@@ -158,57 +156,57 @@ In this section the following macros are used to refer to common folder paths, p
 
    This list intends to be as complete as possible, so some of the files or some of the entries listed here might be missing in your environment. If the file is missing on the old node ignore it, don’t add it manually on the new node. If the file exists, but the referenced parameter was missing or empty on the old node, then don’t add it / leave it empty on the new node as well.
 
- - `{ISIM_HOME}\bin\DBConfig.lax`
-    - `NODE_NAME`: Must be set to the WebSphere node name
-	- `SHORT_LOCAL_HOST_NAME`: Must be set to the short hostname of the node
-	- `LOCAL_HOST_IP_ADDR`: Must be set to the IP address of the node
+   - `{ISIM_HOME}\bin\DBConfig.lax`
+      - `NODE_NAME`: Must be set to the WebSphere node name
+      - `SHORT_LOCAL_HOST_NAME`: Must be set to the short hostname of the node
+      - `LOCAL_HOST_IP_ADDR`: Must be set to the IP address of the node
 
- - `{ISIM_HOME}\bin\DBUpgrade.lax`
-	- `NODE_NAME`: Must be set to the WebSphere node name
-	- `SHORT_LOCAL_HOST_NAME`: Must be set to the short hostname of the node
-	- `LOCAL_HOST_IP_ADDR`: Must be set to the IP address of the node
+   - `{ISIM_HOME}\bin\DBUpgrade.lax`
+      - `NODE_NAME`: Must be set to the WebSphere node name
+      - `SHORT_LOCAL_HOST_NAME`: Must be set to the short hostname of the node
+      - `LOCAL_HOST_IP_ADDR`: Must be set to the IP address of the node
 
- - `{ISIM_HOME}\bin\DeployEba.lax`
-	- `NODE_NAME`: Must be set to the WebSphere node name
-	- `SHORT_LOCAL_HOST_NAME`: Must be set to the short hostname of the node
-	- `LOCAL_HOST_IP_ADDR`: Must be set to the IP address of the node
+   - `{ISIM_HOME}\bin\DeployEba.lax`
+      - `NODE_NAME`: Must be set to the WebSphere node name
+      - `SHORT_LOCAL_HOST_NAME`: Must be set to the short hostname of the node
+      - `LOCAL_HOST_IP_ADDR`: Must be set to the IP address of the node
 
- - `{ISIM_HOME}\bin\ldapConfig.lax`
-	- `SHORT_LOCAL_HOST_NAME`: Must be set to the short hostname of the node
-	- `LOCAL_HOST_IP_ADDR`: Must be set to the IP address of the node
+   - `{ISIM_HOME}\bin\ldapConfig.lax`
+      - `SHORT_LOCAL_HOST_NAME`: Must be set to the short hostname of the node
+      - `LOCAL_HOST_IP_ADDR`: Must be set to the IP address of the node
 
- - `{ISIM_HOME}\bin\ldapUpgrade.lax`
-	- `SHORT_LOCAL_HOST_NAME`: Must be set to the short hostname of the node
-	- `LOCAL_HOST_IP_ADDR`: Must be set to the IP address of the node
+   - `{ISIM_HOME}\bin\ldapUpgrade.lax`
+      - `SHORT_LOCAL_HOST_NAME`: Must be set to the short hostname of the node
+      - `LOCAL_HOST_IP_ADDR`: Must be set to the IP address of the node
 
- - `{ISIM_HOME}\bin\runConfig.lax`
-	- `NODE_NAME`: Must be set to the WebSphere node name
-	- `SHORT_LOCAL_HOST_NAME`: Must be set to the short hostname of the node
-	- `LOCAL_HOST_IP_ADDR`: Must be set to the IP address of the node
+   - `{ISIM_HOME}\bin\runConfig.lax`
+      - `NODE_NAME`: Must be set to the WebSphere node name
+      - `SHORT_LOCAL_HOST_NAME`: Must be set to the short hostname of the node
+      - `LOCAL_HOST_IP_ADDR`: Must be set to the IP address of the node
 
- - `{ISIM_HOME}\bin\SetupEnrole.lax`
-	- `NODE_NAME`: Must be set to the WebSphere node name
-	- `SHORT_LOCAL_HOST_NAME`: Must be set to the short hostname of the node
-	- `LOCAL_HOST_IP_ADDR`: Must be set to the IP address of the node
+   - `{ISIM_HOME}\bin\SetupEnrole.lax`
+      - `NODE_NAME`: Must be set to the WebSphere node name
+      - `SHORT_LOCAL_HOST_NAME`: Must be set to the short hostname of the node
+      - `LOCAL_HOST_IP_ADDR`: Must be set to the IP address of the node
 
- - `{ISIM_HOME}\data\enRole.properties`
-	- `enrole.appServer.url`: Ensure that this property contains all migrated Application Cluster Members on all migrated nodes, meaning update this value in the currently migrated node and all previously migrated nodes to contain the hostname of the currently migrated node and all previously migrated ones. (e.g.: `enrole.appServer.url=corbaloc:iiop:isimhost1:9810,:isimhost2:9810`)
+   - `{ISIM_HOME}\data\enRole.properties`
+      - `enrole.appServer.url`: Ensure that this property contains all migrated Application Cluster Members on all migrated nodes, meaning update this value in the currently migrated node and all previously migrated nodes to contain the hostname of the currently migrated node and all previously migrated ones. (e.g.: `enrole.appServer.url=corbaloc:iiop:isimhost1:9810,:isimhost2:9810`)
 
- - `{ISIM_HOME}\data\IBM Security Identity Manager.URL`
-	- `URL`: Must be set to the local ISIM console URL (e.g.: `URL=http://isimhost:9080/itim/console`)
+   - `{ISIM_HOME}\data\IBM Security Identity Manager.URL`
+      - `URL`: Must be set to the local ISIM console URL (e.g.: `URL=http://isimhost:9080/itim/console`)
 
- - `{ISIM_HOME}\itimUninstallerData\installvariables.properties`
-	- `NODE_NAME`: Must be set to the WebSphere node name
-	- `SHORT_LOCAL_HOST_NAME`: Must be set to the short hostname of the node
-	- `HTTP_TRANSPORT_HOST`: Must be set to the hostname of the node
-	- `ITIM_CLUSTER_MEMBER_DATA`: Must point to the local cluster member server running on the node. (e.g.: `ISIMNode01\:AppClusterMember1;`)
-	- `LOCAL_HOST_NAME`: Must be set the long hostname of the node
-	- `LOCAL_HOST_IP_ADDR`: Must be set to the IP address of the node
+   - `{ISIM_HOME}\itimUninstallerData\installvariables.properties`
+      - `NODE_NAME`: Must be set to the WebSphere node name
+      - `SHORT_LOCAL_HOST_NAME`: Must be set to the short hostname of the node
+      - `HTTP_TRANSPORT_HOST`: Must be set to the hostname of the node
+      - `ITIM_CLUSTER_MEMBER_DATA`: Must point to the local cluster member server running on the node. (e.g.: `ISIMNode01\:AppClusterMember1;`)
+      - `LOCAL_HOST_NAME`: Must be set the long hostname of the node
+      - `LOCAL_HOST_IP_ADDR`: Must be set to the IP address of the node
 
- - `{ISIM_HOME}\itimUninstallerData\itiminstaller.properties`
-	- `NODE_NAME`: Must be set to the WebSphere node name
-	- `SHORT_LOCAL_HOST_NAME`: Must be set to the short hostname of the node
-	- `LOCAL_HOST_IP_ADDR`: Must be set to the IP address of the node
+   - `{ISIM_HOME}\itimUninstallerData\itiminstaller.properties`
+      - `NODE_NAME`: Must be set to the WebSphere node name
+      - `SHORT_LOCAL_HOST_NAME`: Must be set to the short hostname of the node
+      - `LOCAL_HOST_IP_ADDR`: Must be set to the IP address of the node
 
 4. Copy any referenced shared libraries that were not copied in previous steps to the new node to the same path they were located on the old node.
 
@@ -216,15 +214,15 @@ In this section the following macros are used to refer to common folder paths, p
 
 6. Create the following WebSphere variables within the new node’s scope:
 
- - `ITIM_HOME`
-	- Scope: The new node that was created in the previous steps
-	- Name: `ITIM_HOME`
-	- Value: `{ISIM_HOME}` (e.g.: `C:/IBM/isim`, can be copied from the existing variables of the same name, but different scopes)
+   - `ITIM_HOME`
+      - Scope: The new node that was created in the previous steps
+      - Name: `ITIM_HOME`
+      - Value: `{ISIM_HOME}` (e.g.: `C:/IBM/isim`, can be copied from the existing variables of the same name, but different scopes)
 
- - `ITIM_DB_JDBC_DRIVER_PATH`
-	- Scope: The new node that was created in the previous steps
-	- Name: `ITIM_DB_JDBC_DRIVER_PATH`
-	- Value: `{ISIM_HOME}/lib/` (e.g.: `C:/IBM/isim/lib/`, can be copied from the existing variables of the same name, but different scopes)
+   - `ITIM_DB_JDBC_DRIVER_PATH`
+      - Scope: The new node that was created in the previous steps
+      - Name: `ITIM_DB_JDBC_DRIVER_PATH`
+      - Value: `{ISIM_HOME}/lib/` (e.g.: `C:/IBM/isim/lib/`, can be copied from the existing variables of the same name, but different scopes)
 
 7. For the newly added cluster member(s) at `Application servers > {server_name} > Process definition > Java Virtual Machine` add `${ITIM_HOME}/data` to the classpath field, and `-Dclient.encoding.override=UTF-8` to the generic JVM arguments field. Set initial and maximum heap size to the same values as the old servers.
 
