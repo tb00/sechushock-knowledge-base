@@ -70,25 +70,25 @@ Provide the path with the `{output_file}` parameter where the configuration back
 
 7. On the new Deployment Manager node create a new Deployment Manager Profile.
 
- **Important! Make sure to use the exact same profile name and profile directory as on the old node when creating the profile. Also make sure to provide the same node name for the Deployment Manager as on the old node, and use the name of the existing cell during profile creation, but use the hostname of the new machine.**
+   **Important! Make sure to use the exact same profile name and profile directory as on the old node when creating the profile. Also make sure to provide the same node name for the Deployment Manager as on the old node, and use the name of the existing cell during profile creation, but use the hostname of the new machine.**
 
- For example:
+   For example:
 
- <img src="dmgr_profile_create.png" width="50%"/>
+   <img src="dmgr_profile_create.png" width="50%"/>
 
- **Use the same administrative username and password from the old node.**
+   **Use the same administrative username and password from the old node.**
 
- Choose to run the Deployment Manager as a service based on the settings of the old node.
+   Choose to run the Deployment Manager as a service based on the settings of the old node.
 
- The rest of the settings don’t make a difference, they will be overwritten with the configuration from the old Deployment Manager during the configuration backup restore step.
+   The rest of the settings don’t make a difference, they will be overwritten with the configuration from the old Deployment Manager during the configuration backup restore step.
 
- **Once the profile is created do not start the Deployment Manager yet.**
+   **Once the profile is created do not start the Deployment Manager yet.**
 
 8. Restore the configuration backup created in a previous step into the newly created profile with the following command:
 ```bash
 {DMGR_PROFILE_HOME}\bin\restoreConfig.bat {input_file} -nostop
 ```
- Where `{input_file}` points to the configuration backup .zip archive.
+   Where `{input_file}` points to the configuration backup .zip archive.
 
 9. Locate the `{DMGR_PROFILE_HOME}\config\cells\{cell_name}\nodes\{dmgr_node_name}\serverindex.xml` file and replace every occurrence of the hostname of the old Deployment Manager node with the hostname of the new one.
 
@@ -96,7 +96,7 @@ Provide the path with the `{output_file}` parameter where the configuration back
 
 11. The new Deployment Manager will present the SSL certificate of the old one (due to the restored configuration backup). Replace this certificate if necessary.
 
- With these steps completed the Deployment Manager was successfully moved to the new node.
+With these steps completed the Deployment Manager was successfully moved to the new node.
 
 ### ApplicationCluster and MessagingCluster members
 
@@ -108,13 +108,13 @@ To add a new member node to the WAS cluster:
 
 3. Install a version of WebSphere Application Server that is supported by ISIM on the new cluster member host.
 
- **Important! Make sure to install WebSphere Application Server to the same directory where it’s installed on the old node. This path is referenced in several of ISIM’s configuration files, so it must be identical between the old and new nodes.**
+   **Important! Make sure to install WebSphere Application Server to the same directory where it’s installed on the old node. This path is referenced in several of ISIM’s configuration files, so it must be identical between the old and new nodes.**
 
 4. Create a custom profile and federate it to the new Deployment Manager.
 
- **Important! Make sure to use the same profile name and profile directory as the old nodes.**
+   **Important! Make sure to use the same profile name and profile directory as the old nodes.**
 
- The profile creation tool will generate self-signed SSL certificates for the node, if this is not acceptable import trusted certificates during profile creation or later using the Administrative Console.
+   The profile creation tool will generate self-signed SSL certificates for the node, if this is not acceptable import trusted certificates during profile creation or later using the Administrative Console.
 
 5. Log in to the Administrative Console and verify that the new node is available and synchronized.
 
@@ -122,7 +122,7 @@ To add a new member node to the WAS cluster:
 
 7. Only configuration items defined with a cluster scope will be automatically moved to the new node. Any other configurations must be propagated by hand (e.g. JVM memory settings, JVM arguments, modifications to the soap.client.props file, etc.).
 
- **Note:** At this point the ISIM application is not yet fully installed on this host, to finish configuring it see the next sections.
+   **Note:** At this point the ISIM application is not yet fully installed on this host, to finish configuring it see the next sections.
 
 To remove an old member node from the WAS cluster:
 
@@ -156,7 +156,7 @@ In this section the following macros are used to refer to common folder paths, p
 
 3. Copy the entire `{ISIM_HOME}` directory from the old node to the new one. As the installer has never been run on the new node, but we wish to be able to install fixpacks in the future, some configuration files used by the installer/uninstaller have to be adjusted. The changes below are required for the fixpack installation and process and the uninstaller to work correctly.
 
-  This list intends to be as complete as possible, so some of the files or some of the entries listed here might be missing in your environment. If the file is missing on the old node ignore it, don’t add it manually on the new node. If the file exists, but the referenced parameter was missing or empty on the old node, then don’t add it / leave it empty on the new node as well.
+   This list intends to be as complete as possible, so some of the files or some of the entries listed here might be missing in your environment. If the file is missing on the old node ignore it, don’t add it manually on the new node. If the file exists, but the referenced parameter was missing or empty on the old node, then don’t add it / leave it empty on the new node as well.
 
  - `{ISIM_HOME}\bin\DBConfig.lax`
     - `NODE_NAME`: Must be set to the WebSphere node name
@@ -228,17 +228,17 @@ In this section the following macros are used to refer to common folder paths, p
 
 7. For the newly added cluster member(s) at `Application servers > {server_name} > Process definition > Java Virtual Machine` add `${ITIM_HOME}/data` to the classpath field, and `-Dclient.encoding.override=UTF-8` to the generic JVM arguments field. Set initial and maximum heap size to the same values as the old servers.
 
- For example:
+   For example:
 
- <img src="server_settings.png" width="50%"/>
+   <img src="server_settings.png" width="50%"/>
 
 8. Navigate to `Servers > Core Groups > DefaultCoreGroup > Policies` and click the policy name of the new application server node in the cluster. The format of the name is `itim_bus_<nodename><appserver name>_policy`.
 
- <img src="coregroup_policies.png" width="50%"/>
+   <img src="coregroup_policies.png" width="50%"/>
 
- Click `Static group servers` and add the new node to the panel on the right side labeled `Static group servers`.
+   Click `Static group servers` and add the new node to the panel on the right side labeled `Static group servers`.
 
- <img src="static_group_servers.png" width="50%"/>
+   <img src="static_group_servers.png" width="50%"/>
 
 9. Start the server(s) on the new node, and ensure that the ITIM application was started. Navigate to `Buses > itim_bus > Messaging engines`, and make sure that both engines started successfully.
 
