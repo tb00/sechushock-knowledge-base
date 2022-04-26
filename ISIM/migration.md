@@ -19,7 +19,7 @@ In this short guide we will show you how to move an ISIM deployment to new hosts
 
 This method is fairly advanced and includes large number of manual steps, but it avoids complications which are present when following the official migration path, such as:
 - having to use the ISIM 6.0.0.0 installer, which doesn't support newer operating systems
-- having to apply a serier of fixpacks, which may override customization and result a non-functioning deployment in the case of a highly customized environment
+- having to apply a series of fixpacks, which may override customization and result a non-functioning deployment in the case of a highly customized environment
 - having to apply a phased approach with significant downtime and intermediate steps on non-supported operating systems and middleware
 
 In this guide the following prerequisites were assumed:
@@ -45,7 +45,7 @@ The migration consists of the following activities:
 7. Update load balancer to route traffic to the new nodes.
 8. Stop and optionally archive old nodes.
 
-Note that during this process, workflow instances will not have to be cancelled or aborted, functionality is not affected, and performance penalties are also negligible if there are sufficinet hardware resources to run all new nodes and the old nodes in parallel. If the available hardware does not allow for this scenario, there may be a trade-off in performance depending on the workload, but downtime can still be avoided. In this case, the set of cluster members has to be split and migrated in iterations, which is more time consuming but will allow the required number of members to actively serve workload throughout the process in order to meet SLA. See further details on this topic at the end of this guide.
+Note that during this process, workflow instances will not have to be cancelled or aborted, functionality is not affected, and performance penalties are also negligible if there are sufficient hardware resources to run all new nodes and the old nodes in parallel. If the available hardware does not allow for this scenario, there may be a trade-off in performance depending on the workload, but downtime can still be avoided. In this case, the set of cluster members has to be split and migrated in iterations, which is more time consuming but will allow the required number of members to actively serve workload throughout the process in order to meet SLA. See further details on this topic at the end of this guide.
 
 ## WebSphere application server
 This section is applicable to the WebSphere Application Server (WAS) clusters where the ISIM application was deployed.
@@ -168,7 +168,7 @@ In this section the following macros are used to refer to common folder paths, p
 
 1. Copy any customized files placed in the profile directory from the old node to the new one (`{CUSTOM_PROFILE_HOME}\installedApps\{CELL_NAME}\ITIM.ear\`).
 
-2. Any prior customization to the `web.xml` file must be repeated manually to the new node (`{CUSTOM_PROFILE_HOME}\installedApps\{CELL_NAME}\ITIM.ear\itim_console.war\WEB-INF\web.xml`). Think about subforms or other customization that may or may not have been appropriately documented. It is strongly recommended to compare the files and scan for undocumented customization.
+2. Any prior customizations to the `web.xml` file must be repeated manually on the new node (`{CUSTOM_PROFILE_HOME}\installedApps\{CELL_NAME}\ITIM.ear\itim_console.war\WEB-INF\web.xml`). Think about subforms or other customization that may or may not have been appropriately documented. It is strongly recommended to compare the files and scan for undocumented customizations.
 
 3. Copy the entire `{ISIM_HOME}` directory from the old node to the new one. As the installer has never been run on the new node, but we wish to be able to install fixpacks in the future, some configuration files used by the installer/uninstaller have to be adjusted. The changes below are required for the fixpack installation and process and the uninstaller to work correctly.
 
@@ -248,7 +248,7 @@ In this section the following macros are used to refer to common folder paths, p
 
    <img src="server_settings.png" width="50%"/>
 
-8. Navigate to `Servers > Core Groups > DefaultCoreGroup > Policies` and click the policy name of the new application server node in the cluster. The format of the name is `itim_bus_<nodename><appserver name>_policy`.
+8. Navigate to `Servers > Core Groups > DefaultCoreGroup > Policies` and click the policy name of the new application server node in the cluster. The format of the name is `itim_bus_<nodename>_<appserver name>_policy`.
 
    <img src="coregroup_policies.png" width="50%"/>
 
