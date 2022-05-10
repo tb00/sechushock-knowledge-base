@@ -1,13 +1,13 @@
 [metadata]: # (/*
-Title: Moving ISIM deployment to new servers
-Description: Moving ISIM deployment to new servers while maintaining existing product version, configuration and middleware components
+Title: ISIM cluster OS upgrade zero downtime, no reinstall
+Description: Zero downtime OS upgrade of an ISIM cluster, without running the product installer
 Date: 2022-03-16
 Author: Richard Lakatos, Tibor Bősze
 Modified: 2022-04-16
 Product: IBM Security Identity Manager 6.0.22, IBM WebSphere Application Server 8.5
 Template: index
 */)
-# Moving ISIM deployment to new servers
+# ISIM cluster OS upgrade zero downtime, no reinstall
 
 ## Introduction
 
