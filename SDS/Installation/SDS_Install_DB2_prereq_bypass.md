@@ -2,7 +2,8 @@
 Title: Bypass DB2 prerequisite check while installing IBM Security Directory Server V6.4
 Description: A simple trich to bypass DB2 prerequisite check while installing IBM Security Directory Server V6.4
 Date: 2018-09-12
-Author: Richard Lakatos
+Modified: 2018-09-12
+Author: Richard Lennert
 Template: index
 */)
 # Bypass DB2 prerequisite check while installing IBM Security Directory Server V6.4

@@ -2,7 +2,7 @@
 Title: Install and update IBM  Security Directory Server V6.4 with operating system tools
 Description: Basic guide to install and configure IBM SDS V6.4 with operating system tools.
 Date: 2021-12-16
-Author: Richard Lakatos
+Author: Richard Lennert
 Modified: 2021-12-16
 Product: IBM Security Directory Server V6.4 FP 24
 Template: index
