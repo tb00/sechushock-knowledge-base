@@ -5,4 +5,4 @@ Template: toc
 */)
 # LDAP
 
-This section contains information about Thycotic Secret Server / IBM Security Verify Privilege Vault.
+This section contains information about Thycotic / Delinea Secret Server | IBM Security Verify Privilege Vault.
