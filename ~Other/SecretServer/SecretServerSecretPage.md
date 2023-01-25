@@ -4,7 +4,7 @@ Description: There's a hidden Advanced Configuration page in Secret Server
 Date: 2023-01-16
 Author: Richard Lennert
 Modified: 2023-01-16
-Product: Tyhoctic / Delinea Secret Server | IBM Security Verify Privilege Vault
+Product: Thyoctic / Delinea Secret Server | IBM Security Verify Privilege Vault
 Template: index
 */)
 # Secret Server hidden Advanced Configuration page
