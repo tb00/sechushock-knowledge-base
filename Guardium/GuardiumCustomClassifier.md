@@ -4,12 +4,10 @@ Description: This guide describes how to create a custom classifier Java class f
 Date: 2023-04-14
 Author: Richard Lennert
 Modified: 2023-04-14
-Product: IBM Security Guardium
+Product: IBM Security Guardium 11.4, IBM JDK 8.0.7.0
 Template: index
 */)
 # Custom classifier Java class for Guardium
-
-***Note: This was tested with Guardium version 11.4 using IBM Java 8.0.7.0***
 
 First, create a local copy of the `Evaluation` interface that your class must implement.
 
