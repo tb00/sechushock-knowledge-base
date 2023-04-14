@@ -1,5 +1,5 @@
 [metadata]: # (/*
-Title: IBM Security Guardium
+Title: Guardium
 Description:
 Template: toc
 */)
