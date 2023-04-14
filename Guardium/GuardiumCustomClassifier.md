@@ -38,7 +38,7 @@ public class MyClassifier implements Evaluation {
 
 	@Override
 	public boolean evaluate(String value) {
-		// Implement you logic here
+		// Implement your logic here
 		return false;
 	}
 }
