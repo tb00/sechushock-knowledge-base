@@ -9,9 +9,9 @@ Template: index
 */)
 # Custom classifier Java class for Guardium
 
-***Note: This was tested with Guardium version 11.4 using IBM Java 8.0.7.0
+***Note: This was tested with Guardium version 11.4 using IBM Java 8.0.7.0***
 
-First, create a local copy of the `Evaluation` interface that you class must implement.
+First, create a local copy of the `Evaluation` interface that your class must implement.
 
 ```java
 package com.guardium.classifier.custom;
@@ -23,7 +23,7 @@ public interface Evaluation extends Serializable {
 }
 ```
 
-Then, implement your logic in a class that implements this interface.
+Then, develop your logic in a class that implements this interface.
 
 ```java
 package com.guardium.classifier.custom;
