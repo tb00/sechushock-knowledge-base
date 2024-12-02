@@ -170,7 +170,7 @@ GLPCDB003I Added database 'ldapdb' to directory server instance: 'idsldap'.
 3. Set the primary administrator DN and password:
 
 ```bash
-/opt/ibm/ldap/V6.4/sbin/idsdnpw idsldap -u cn=root -p P@ssw0rd
+/opt/ibm/ldap/V6.4/sbin/idsdnpw -I idsldap -u cn=root -p P@ssw0rd
 ```
 
 This command will provide the following output:
