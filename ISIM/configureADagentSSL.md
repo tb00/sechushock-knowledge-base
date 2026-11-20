@@ -1,7 +1,7 @@
 [metadata]: # (/*
 Title: Configuring automatic ITIM Account creation for ISIM AD Authentication
 Author: Adam Bulla
-Date: 22018-11-10
+Date: 2018-11-10
 Template: index
 */)
 
@@ -19,7 +19,7 @@ For ISIM to be able to use the workflow extension, it first must be made availab
 - Register the new extension with ISIM
      - Open the `$ISIM_HOME/data/workflowextensions.xml` file
      - Add a new XML element to the file, inside the `<WORKFLOWEXTENSIONS>` section:
-     - The newly added element should be the following: 
+     - The newly added element should be the following:
 
 		```xml
 		<ACTIVITY ACTIVITYID="createITIMAccountForPerson" LIMIT="0">
@@ -36,7 +36,7 @@ For ISIM to be able to use the workflow extension, it first must be made availab
 		```
 
     - The end result should look like the following:
-    
+
 	    ```xml
 	    <WORKFLOWEXTENSIONS>
 	        <ACTIVITY ACTIVITYID="createITIMAccountForPerson" LIMIT="0">
@@ -61,13 +61,13 @@ This can be accomplished by modifying the AD Account Add operation:
     * Add new relevant data, named *accountName* and *accountPassword*, both String type.
 * Add a new Script node to the workflow
     * The script node should contain the following script:
-    
+
 	    ```javascript
 	    uid = account.get().getPropertyAsString("eruid");
 	    accountName.set(uid);
 	    accountPassword.set(account.get().getAndDecryptPassword());
 	    ```
-    
+
 * Add a new Extension to the workflowexexexex
     * For the Extension Name, choose the custom extension configured, *createITIMAccountForPerson*
     * For each Input parameter, set the corresponding Relevant Data.
@@ -78,7 +78,7 @@ This can be accomplished by modifying the AD Account Add operation:
 
 ![addAccount](addWorkflow.PNG)
 
-## Creating a new operation, and a Lifecycle rule 
+## Creating a new operation, and a Lifecycle rule
 
 Reconciled accounts must also be handled, so for these a Lifecycle rule must be created.
 
@@ -89,25 +89,25 @@ Reconciled accounts must also be handled, so for these a Lifecycle rule must be 
     * **Owner**: Person type
     * **accountName**: String type
     * **accountPassword**: String type
-* In the Properties menu, set the workflow type to Non-Static. 
+* In the Properties menu, set the workflow type to Non-Static.
 * Add a new Script node to the workflow
     * The Script node should contain the following script:
-    
+
 	    ```javascript
 	    var acc = Entity.get();
 	    activity.auditEvent(acc);
 	    var account_owner = acc.getProperty('owner');
 	    var account_name = acc.getPropertyAsString('eruid');
 	    Owner.set(null);
-	
+
 	    if(account_owner != null){
 	        var person = new Person(account_owner[0]);
 	        accounts = new AccountSearch.searchByOwner(account_owner[0]);
-	
+
 	        if(accounts != null && accounts.length > 0){
 	            var tim_account_found = false;
 	            for(var i = 0; i< accounts.length; i++){
-	                var acc = accounts[i] 
+	                var acc = accounts[i]
 	                var account_profile_name = acc.profileName;
 	                if(acc.getPropertyAsString("eruid") == account_name && account_profile_name == "ITIMAccount"){
 	                    tim_account_found = true;
@@ -119,19 +119,19 @@ Reconciled accounts must also be handled, so for these a Lifecycle rule must be 
 	                accountPassword.set(acc.getAndDecryptPassword());
 	            }
 	        }else{
-	            activity.auditEvent("No accounts found for person, this should never happen"); 
+	            activity.auditEvent("No accounts found for person, this should never happen");
 	        }
 	    }else{
 	       activity.auditEvent("No person found for the account");
 	    }
 	    ```
-    
+
 * Add a new Extension node to the workflow
     * For the Extension Name, choose the custom extension configured, *createITIMAccountForPerson*
     * For each Input parameter, set the corresponding Relevant Data.
 * Set up the newly created nodes
     * Connect the out of the Script node, to the in of the Extension node.
-        * Set the condition of the connection to `Owner.get()!=null` 
+        * Set the condition of the connection to `Owner.get()!=null`
     * Connect the Script node to the Start node.
     * Connect the Extension node to the End node.
     * Connect the Script node to the End node, and set the condition of the connection to `Owner.get()==null`
