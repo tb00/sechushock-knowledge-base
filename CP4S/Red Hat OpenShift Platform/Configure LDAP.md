@@ -15,7 +15,7 @@ In this guide, I will configure IBM Security Directory Server 6.4.0.20 as a Red 
 # IBM Security Directory Server 6.4
 
 ## Installation and basic configuration
-This topic covered earlier on this site, [see here](/SDS/Installation/SDS_Install_Upgrade) [1].
+This topic covered earlier on this site, [see here](/SDS/Installation/SDS_Install_Upgrade.md) [1].
 
 ## Created directory content
 
@@ -222,4 +222,4 @@ I have created the following directory server content, sample in `ldif` format:
 
 # Resources
 
-- [1]: [Install and update IBM Security Directory Server V6.4](/SDS/Installation/SDS_Install_Upgrade)
+- [1]: [Install and update IBM Security Directory Server V6.4](/SDS/Installation/SDS_Install_Upgrade.md)

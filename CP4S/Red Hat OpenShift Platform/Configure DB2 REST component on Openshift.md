@@ -13,7 +13,7 @@ Template: index
 In this guide, I will demonstrate how to enable DB2 REST component and create the initial configuration.
 
 # Prerequisites
-1. An installed DB2 on Openshift with `rest.enabled="true"` in `helm_options` file. [See this guide](/CP4S/Red%20Hat%20OpenShift%20Platform/Install%20IBM%20DB2%20on%20Openshift) for more details.
+1. An installed DB2 on Openshift with `rest.enabled="true"` in `helm_options` file. [See this guide](/CP4S/Red%20Hat%20OpenShift%20Platform/Install%20IBM%20DB2%20on%20Openshift.md) for more details.
 
 2. An already created database (`TEST` in my environment).
 
