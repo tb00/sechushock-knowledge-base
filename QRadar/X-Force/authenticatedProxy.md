@@ -1,7 +1,7 @@
 [metadata]: # (/*
 Title: Authenticated Proxy for X-Force in QRadar
 Author: László Czap, Péter Tusnády
-Date: 2019-08-013
+Date: 2019-08-13
 Template: index
 */)
 
