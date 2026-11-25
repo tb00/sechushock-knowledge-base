@@ -11,11 +11,11 @@ Template: index
 
 This guide shows the steps needed to create a Secret Server (Privilege Vault) Remote Password Changer for Guardium. (Originally created in 2021, provided as-is, not maintained.)
 
-This integration adds the capability to perform automatic password rotation and validation of Guardium Web accounts from Secret Server. The necessary steps are detailed in the Secret Server documentation ![here](https://docs.delinea.com/online-help/secret-server/api-scripting/scripting/powershell-scripts/powershell-winrm/configuring-winrm-powershell/index.htm).
+This integration adds the capability to perform automatic password rotation and validation of Guardium Web accounts from Secret Server.
 
 ## Prerequisites
 
-The modules in this repository require a Secret Server environment with the ability to run PowerShell scripts set up.
+The modules in this repository require a Secret Server environment with the ability to run PowerShell scripts set up. The necessary steps are detailed in the Secret Server documentation [here](https://docs.delinea.com/online-help/secret-server/api-scripting/scripting/powershell-scripts/powershell-winrm/configuring-winrm-powershell/index.htm).
 
 HTTPS connections must be possible from all Secret Server nodes to Guardium's REST API endpoint(s).
 
