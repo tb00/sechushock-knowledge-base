@@ -9,7 +9,17 @@ Template: index
 ---
 # Setting up the Remote Password Changer (RPC) for Guardium in Secret Server
 
-This guide shows the steps needed to create a Secret Server (Privilege Vault) Remote Password Changer for Guardium. (Originally created in 2021, provided as-is, not maintained.) 
+This guide shows the steps needed to create a Secret Server (Privilege Vault) Remote Password Changer for Guardium. (Originally created in 2021, provided as-is, not maintained.)
+
+This integration adds the capability to perform automatic password rotation and validation of Guardium Web accounts from Secret Server. The necessary steps are detailed in the Secret Server documentation ![here](https://docs.delinea.com/online-help/secret-server/api-scripting/scripting/powershell-scripts/powershell-winrm/configuring-winrm-powershell/index.htm).
+
+## Prerequisites
+
+The modules in this repository require a Secret Server environment with the ability to run PowerShell scripts set up.
+
+HTTPS connections must be possible from all Secret Server nodes to Guardium's REST API endpoint(s).
+
+The scripts were tested with Secret Server version 11.5 and Guardium version 11.5, on Windows Server 2022 with the system default PowerShell version.
 
 ## Create Guardium OAUTH Token secret
 The password changer for Guardium requires an OAUTH token, this will be stored in a secret.
@@ -206,3 +216,13 @@ Also make sure that the `Change Password Using Privileged Account` is set to the
 Finally, test the heartbeat and password changing functions by clicking the `Heartbeat` and `Change Password Now` buttons. Check the results on the `Audit` tab.
 
 ![](guardium_21_smoke_test.png)
+
+## Troubleshooting
+
+In case of technical issues it is recommended to run the scripts manually on one of the Secret Server nodes to determine whether the root cause is in the scripts themselves or in the Secret Server configuration. Command line parameters should be replaced with hardcoded values in this case (`$args[N]` lines in the beginning).
+
+By default Secret Server (as of version 10.7) doesn't include any messages printed by PowerShell scripts in any logs, so manual logging to a text file should temporarily be added to aid troubleshooting. For example:
+
+```powershell
+$Variable | Out-File -FilePath "C:\path\to\file.log" -Append
+```
