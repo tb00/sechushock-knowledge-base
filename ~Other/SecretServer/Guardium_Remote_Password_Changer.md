@@ -1,9 +1,9 @@
 ---
 Title: Secret Server Remote Password Changer for Guardium
 Description: Steps to create a Secret Server (Privilege Vault) Remote Password Changer for Guardium. (Originally created in 2021, provided as-is, not maintained.) 
-Date: 2023-01-16
+Date: 2021-11-13
 Author: Richard Lennert
-Modified: 2023-01-16
+Modified: 2021-11-13
 Product: Thyoctic / Delinea Secret Server | IBM Security Verify Privilege Vault
 Template: index
 ---
