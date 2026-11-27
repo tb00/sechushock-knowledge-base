@@ -24,6 +24,8 @@ In this guide the following prerequisite steps are assumed:
 
 If the conditions above are met, running the following command will set up peer to peer replication between the nodes over TLS using simple bind (username and password authentication).
 
+## Create replication agreements
+
 Run the following command on only **one** of the two nodes.
 
 ```bash

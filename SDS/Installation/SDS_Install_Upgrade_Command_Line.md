@@ -21,7 +21,7 @@ Template: index
 + DB2 instance owner username and password: `ldapdb` / `P@ssw0rd`
 + ISDS instance name: `idsldap`
 
-# Ensure OS prerequisites are met
+## Ensure OS prerequisites are met
 
 1. Enable time synchronization using NTP
 
@@ -64,7 +64,7 @@ Install the required packages with the following command:
 dnf install ksh psmisc libnsl
 ```
 
-# Install ISDS packages
+## Install ISDS packages
 
 Extract the three parts of the latest fix package and the activation kit, each of them to a separate empty folder:
 + ISDS Server (`6.4.0.24-ISS-ISDS-LinuxX64-IF0024.tar.gz`)
@@ -123,7 +123,7 @@ usermod idsldap -G db2iadm1
 usermod root -G db2iadm1
 ```
 
-# Create ISDS instance
+## Create ISDS instance
 
 > **Make sure to use a secure random encryption seed and salt.**
 
