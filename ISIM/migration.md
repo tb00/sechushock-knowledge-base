@@ -91,7 +91,7 @@ In this section the following macros are used to refer to common folder paths, p
 
    For example:
 
-   <img src="dmgr_profile_create.png" width="50%"/>
+   ![](dmgr_profile_create.png)
 
    **Use the same administrative username and password from the old node.**
 
@@ -246,15 +246,15 @@ In this section the following macros are used to refer to common folder paths, p
 
    For example:
 
-   <img src="server_settings.png" width="50%"/>
+   ![](server_settings.png)
 
 8. Navigate to `Servers > Core Groups > DefaultCoreGroup > Policies` and click the policy name of the new application server node in the cluster. The format of the name is `itim_bus_<nodename>_<appserver name>_policy`.
 
-   <img src="coregroup_policies.png" width="50%"/>
+   ![](coregroup_policies.png)
 
    Click `Static group servers` and add the new node to the panel on the right side labeled `Static group servers`.
 
-   <img src="static_group_servers.png" width="50%"/>
+   ![](static_group_servers.png)
 
 9. Start the server(s) on the new node, and ensure that the ITIM application was started. Navigate to `Buses > itim_bus > Messaging engines`, and make sure that both engines started successfully.
 
