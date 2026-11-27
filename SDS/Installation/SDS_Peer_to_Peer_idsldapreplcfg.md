@@ -1,4 +1,4 @@
-[metadata]: # (/*
+---
 Title: Enable peer to peer replication over TLS using idsldapreplcfg
 Description: Basic guide to configure IBM SDS peer to peer replication over TLS using idsldapreplcfg.
 Date: 2021-12-16
@@ -6,7 +6,7 @@ Author: Richard Lennert
 Modified: 2021-12-16
 Product: IBM Security Directory Server V6.4 FP 24
 Template: index
-*/)
+---
 # Enable peer to peer replication over TLS using idsldapreplcfg
 
 In this short guide we will show you how to enable peer to peer (master-master) replication on an existing environment using the `idsldapreplcfg` utility. This way manual LDIF edits are not required.
