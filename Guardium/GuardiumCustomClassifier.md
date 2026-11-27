@@ -44,7 +44,7 @@ public class MyClassifier implements Evaluation {
 }
 ```
 
-As your scenario is executed Guardium will instantiate your class once, then call `evaluate()` for each value that needs to be classified. This function must return a boolean value, true if the value meets the conditions of the classifier, false otherwise.
+As your scenario is executed Guardium will instantiate your class once, then call `evaluate()` for each value that needs to be classified. This function must return a boolean value, `true` if the value meets the conditions of the classifier, `false` otherwise.
 
 Compile your class with the latest release of IBM JDK version 8, for example:
 
