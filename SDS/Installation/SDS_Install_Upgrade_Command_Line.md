@@ -55,7 +55,7 @@ Then reboot the server.
 
 3. Make sure the local firewall allows TCP ports 389 and 636 to receive incoming connections.
 
-4. Make sure both nodes can resolve each other's and their own hostnames either using a DNS server or the local host file.
+4. Ensure that the server can resolve its own hostname either using a DNS server or the local host file.
 
 5. Install prerequisite packages
 Install the required packages with the following command:
