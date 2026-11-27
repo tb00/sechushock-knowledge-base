@@ -1,4 +1,4 @@
-[metadata]: # (/*
+---
 Title: ISIM cluster OS upgrade zero downtime, no reinstall
 Description: Zero downtime OS upgrade of an ISIM cluster, without running the product installer
 Date: 2022-03-16
@@ -6,7 +6,7 @@ Author: Richard Lennert, Tibor Bősze
 Modified: 2022-04-16
 Product: IBM Security Identity Manager 6.0.22, IBM WebSphere Application Server 8.5
 Template: index
-*/)
+---
 # ISIM cluster OS upgrade zero downtime, no reinstall
 
 ## Introduction
