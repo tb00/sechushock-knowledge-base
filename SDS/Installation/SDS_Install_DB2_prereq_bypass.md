@@ -1,14 +1,14 @@
-[metadata]: # (/*
+---
 Title: Bypass DB2 prerequisite check while installing IBM Security Directory Server V6.4
-Description: A simple trich to bypass DB2 prerequisite check while installing IBM Security Directory Server V6.4
+Description: A simple trick to bypass DB2 prerequisite check while installing IBM Security Directory Server V6.4
 Date: 2018-09-12
 Modified: 2018-09-12
 Author: Richard Lennert
 Template: index
-*/)
+---
 # Bypass DB2 prerequisite check while installing IBM Security Directory Server V6.4
 
-> **Note:** I encountered this issue while installing ISDS version 6.4.0.0 and 6.4.0.19 with DB2 11.1.4.4, but this trick will most likely work with other versions as well.
+> **Note:** I encountered this issue while installing ISDS version 6.4.0.0 and 6.4.0.19 with DB2 11.1.4.4, but this trick will most likely work with other versions as well. A supported DB2 installation must be present on the machine, this workaround should only be used, if the SDS installation doesn't detect the database.
 
 While installing ISDS 6.4 I noticed that the installation of the `idsldap-srv64bit64-6.4.0-19.x86_64.rpm` was failing with a message similar to the ones below. (This was happening in spite of having a supported DB2 already installed on this machine.)
 
