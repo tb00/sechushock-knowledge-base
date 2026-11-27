@@ -248,9 +248,9 @@ Password: `$CURRENTPASSWORD`
 Commands:
 | Order | Command | Pause (ms) |
 | ----------- | ----------- | ----------- |
-| 1 | `passwd` | 2000 |
-| 2 | `$NEWPASSWORD` | 2000 |
-| 3 | `$NEWPASSWORD` | 30000 |
+| `1` | `passwd` | `2000` |
+| `2` | `$NEWPASSWORD` | `2000` |
+| `3` | `$NEWPASSWORD` | `30000` |
 
 ### Create Secret Template
 Navigate to `Admin > Secret Templates` and click `Create Template`.

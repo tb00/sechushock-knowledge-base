@@ -60,9 +60,9 @@ Password: `$[1]$PASSWORD`
 Commands:
 | Order | Command | Pause (ms) |
 | ----------- | ----------- | ----------- |
-| 1 | `export HISTFILE=/dev/null` | 2000 |
-| 2 | `curl -kv -H "Content-Type:application/json" -d '{"email":"$USERNAME", "password":"$CURRENTPASSWORD"}' "https://localhost/rest/session"` | 10000 |
-| 3 | `$$CHECKCONTAINS HTTP/1.1 200` | 2000 |
+| `1` | `export HISTFILE=/dev/null` | `2000` |
+| `2` | `curl -kv -H "Content-Type:application/json" -d '{"email":"$USERNAME", "password":"$CURRENTPASSWORD"}' "https://localhost/rest/session"` | `10000` |
+| `3` | `$$CHECKCONTAINS HTTP/1.1 200` | `2000` |
 
 **Note**: This guide was written in a test evinronment, so the `curl` command above used to verify the password uses the `-k` switch, which disables server certificate validation. This should be removed in production environments, like so: `curl -v -H "Content-Type:application/json" -d '{"email":"$USERNAME", "password":"$CURRENTPASSWORD"}' "https://localhost/rest/session"`.
 
@@ -77,12 +77,12 @@ Password: `$[1]$PASSWORD`
 Commands:
 | Order | Command | Pause (ms) |
 | ----------- | ----------- | ----------- |
-| 1 | `export HISTFILE=/dev/null` | 2000 |
-| 2 | `sudo resutil resetuser -email $USERNAME -setpassword` | 2000 |
-| 3 | `$[1]$PASSWORD` | 30000 |
-| 4 | `$NEWPASSWORD` | 2000 |
-| 5 | `$NEWPASSWORD` | 2000 |
-| 6 | `$$CHECKCONTAINS User successfully updated` | 2000 |
+| `1` | `export HISTFILE=/dev/null` | `2000` |
+| `2` | `sudo resutil resetuser -email $USERNAME -setpassword` | `2000` |
+| `3` | `$[1]$PASSWORD` | `30000` |
+| `4` | `$NEWPASSWORD` | `2000` |
+| `5` | `$NEWPASSWORD` | `2000` |
+| `6` | `$$CHECKCONTAINS User successfully updated` | `2000` |
 
 ### Create Secret Template
 Navigate to `Admin > Secret Templates` and click `Create Template`.
