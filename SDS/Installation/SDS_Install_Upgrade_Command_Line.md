@@ -1,4 +1,4 @@
-[metadata]: # (/*
+---
 Title: Install and update IBM  Security Directory Server V6.4 with operating system tools
 Description: Basic guide to install and configure IBM SDS V6.4 with operating system tools.
 Date: 2021-12-16
@@ -6,10 +6,10 @@ Author: Richard Lennert
 Modified: 2021-12-16
 Product: IBM Security Directory Server V6.4 FP 24
 Template: index
-*/)
+---
 # Install and update IBM  Security Directory Server V6.4
 
-> **Note:** IBM DB2 installation and instance creation is not included in this manual, the minimum required DB2 level for SDS: **IBM DB2 10.5.0.4** but it is highly recommended to use the latest DB2 version supported by ISDS
+> **Note:** IBM DB2 installation and instance creation is not included in this manual, the minimum required DB2 level for IBM Security Directory Server V6.4 FP 24 is **IBM DB2 10.5.0.4** but it is highly recommended to use the latest DB2 version supported by ISDS
 
 > **All steps below must be executed as root user!**
 
