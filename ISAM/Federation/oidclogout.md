@@ -31,7 +31,7 @@ We need two attributes:
  1. `backchannel_logout_session_required`: is an indication whether a session identifier is needed in the logout token. This is optional, if not there we'll assume `false`.
  
 We choose to use JSON format to make our life easier. Our 'Extension Properties' for our test client look like:
-```
+```json
 {
   "backchannel_logout_uri": "https://192.168.11.216/testclientLogout",
   "backchannel_logout_session_required": true
@@ -48,7 +48,7 @@ Note 2: The use of the `authorize` endpoint does not always imply issuing a logi
 
 The following code snippet is added to the post-token generation mapping rule to do the job:
 
-```
+```javascript
 var is_oidc_scope = false;
 
 	temp_attr = stsuu.getContextAttributes().getAttributeByName("scope");
@@ -107,7 +107,7 @@ We will use this chain from the script STS client. The simplest option is to use
  
 We name our template as `OIDC Logout Token`.
 
-<img src="/assets/chainTemplate.png" width="50%"/>
+![](chainTemplate.png)
  
 Next, we create a chain instance:
  - Name: OIDC_Logout
@@ -120,11 +120,11 @@ Next, we create a chain instance:
  - JWT Signing / Signature algorithm: RS256
  - JWT Signing / Certificate Database: rt_profile_keys
  - JWT Signing / Certificate Label: server
- 
- <img src="/assets/chain1.png" width="50%"/>
- <img src="/assets/chain2.png" width="50%"/>
- <img src="/assets/chain3.png" width="50%"/>
- 
+
+![](chain1.png)
+![](chain2.png)
+![](chain3.png)
+
 Note 1: Singing the token is mandatory by specification. All the other JWT attributes will be set from script.
 
 Note 2: In a production system use a dedicated key for token signing.
@@ -145,7 +145,7 @@ The rule logic of the InfoMap connects everything together and executes the actu
 
 We created the file named `OIDCBackLogout` of type InfoMap. Here is the content:
 
-```
+```javascript
 importPackage(Packages.com.tivoli.am.fim.trustserver.sts);
 importPackage(Packages.com.tivoli.am.fim.trustserver.sts.oauth20);
 importPackage(Packages.com.tivoli.am.fim.trustserver.sts.uuser);
@@ -266,14 +266,14 @@ success.endPolicyWithoutCredential();
 
 We need to create a new InfoMap authentication mechanism using the mapping rule above. We use the attributes as follows. Note that we don't need a template page.
 
-<img src="/assets/auth1.png" width="50%"/>
-<img src="/assets/auth2.png" width="50%"/>
+![](auth1.png)
+![](auth2.png)
 
 ### Create an authentication policy
 
 To be able to trigger the mechanism, we need an authentication policy. Our new authentication policy simply looks like:
 
-<img src="/assets/auth3.png" width="50%"/>
+![](auth3.png)
 
 Having this, we have a logout URL (our AAC junction is `/demo`): `/demo/sps/apiauthsvc?PolicyId=urn:ibm:security:authentication:asf:oidc:bclogout`
 
@@ -283,9 +283,10 @@ The logout URL we created is not very friendly. There is no standard endpoint, b
 
 With omitting step-by-step detalis on how to create an HTTP transformation, we create a transformation that simply rewrites the URL (boilerplate parts omitted):
 
-```
-<xsl:template match="//HTTPRequest/RequestLine/URI">	<URI>/demo/sps/apiauthsvc?PolicyId=urn:ibm:security:authentication:asf:oidc:bclogout</URI>
-	</xsl:template>
+```xml
+<xsl:template match="//HTTPRequest/RequestLine/URI">
+	<URI>/demo/sps/apiauthsvc?PolicyId=urn:ibm:security:authentication:asf:oidc:bclogout</URI>
+</xsl:template>
 ```
 
 We then apply this transformation on URL `/demo/testOIDC/logout` which will serve as our logout trigger URL. 
@@ -293,7 +294,7 @@ We then apply this transformation on URL `/demo/testOIDC/logout` which will serv
 ### Extend OP metadata indicating that back-channel logout is supported
 
 Edit the template file `C/oauth20/metadata.json` and add the following 3 lines:
-```
+```javascript
 "backchannel_logout_trigger_uri": "@POC_PREFIX@@OAUTH_DEFINITION@/logout",
 "backchannel_logout_supported":<%var supported = true;templateContext.response.body.write(supported);%>,
 "backchannel_logout_session_supported":<%var supported = true;templateContext.response.body.write(supported);%>
@@ -308,7 +309,7 @@ Note 2: In our case `@POC_PREFIX@@OAUTH_DEFINITION@` is equal to `/demo/testOIDC
 
 In your reverse proxy configuration you can use the `single-signoff-uri` attribute in the `[acnt-mgt]` stanza to automate triggering the single logout when terminating the session. In certain cases this comes handy, in other cases it causes headache. This is not part of any OIDC specification.
 
-```
+```ini
 [acnt-mgt]
 single-signoff-uri = /demo/sps/apiauthsvc?PolicyId=urn:ibm:security:authentication:asf:oidc:bclogout
 ```
