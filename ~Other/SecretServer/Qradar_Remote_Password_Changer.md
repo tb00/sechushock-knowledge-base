@@ -18,7 +18,7 @@ This integration adds the capability to perform automatic password rotation and 
 The modules in this repository require a Secret Server environment with the ability to run PowerShell scripts set up. The necessary steps are detailed in the Secret Server documentation [here](https://docs.delinea.com/online-help/secret-server/api-scripting/scripting/powershell-scripts/powershell-winrm/configuring-winrm-powershell/index.htm).
 
 HTTPS connections must be possible from all Secret Server nodes to QRadar's REST API endpoint(s) for the RPC for web users.
-SSH connections must be possible from all Secret Server nodes to QRadar for the RPC for the `root`account.
+SSH connections must be possible from all Secret Server nodes to QRadar for the RPC for the `root` account.
 
 The scripts were tested with Secret Server version 11.5 and QRadar REST API version 20.0, on Windows Server 2022 with the system default PowerShell version.
 
@@ -88,9 +88,11 @@ $Headers = @{
 $Response = Invoke-RestMethod -Uri $Url -Headers $Headers -TimeoutSec 60
 ```
 
+Select the `Password Changing` category for the password change script. 
+
 ![](qradar_06_change_script.png)
  
-Select the `Password Changing` category for the password change script. Use the following script for `ChangeQradarPassword`:
+Use the following script for `ChangeQradarPassword`:
 
 ```powershell
 [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.SecurityProtocolType]::Tls12
