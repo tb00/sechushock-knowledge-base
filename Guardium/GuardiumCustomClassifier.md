@@ -1,13 +1,14 @@
-[metadata]: # (/*
+---
 Title: Custom classifier Java class for Guardium
 Description: This guide describes how to create a custom classifier Java class for Guardium
 Date: 2023-04-14
 Author: Richard Lennert
 Modified: 2023-04-14
 Product: IBM Security Guardium 11.4, IBM JDK 8.0.7.0
-Template: index
-*/)
+---
 # Custom classifier Java class for Guardium
+
+This approach was tested with IBM Security Guardium 11.4 and IBM JDK 8.0.7.0.
 
 First, create a local copy of the `Evaluation` interface that your class must implement.
 
@@ -42,7 +43,7 @@ public class MyClassifier implements Evaluation {
 }
 ```
 
-As your scenario is executed Guardium will instantiate your class once, then call `evaluate()` for each value that needs to be classified.
+As your scenario is executed Guardium will instantiate your class once, then call `evaluate()` for each value that needs to be classified. This function must return a boolean value, `true` if the value meets the conditions of the classifier, `false` otherwise.
 
 Compile your class with the latest release of IBM JDK version 8, for example:
 

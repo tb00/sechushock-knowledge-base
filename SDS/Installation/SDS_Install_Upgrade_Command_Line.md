@@ -1,15 +1,14 @@
-[metadata]: # (/*
+---
 Title: Install and update IBM  Security Directory Server V6.4 with operating system tools
 Description: Basic guide to install and configure IBM SDS V6.4 with operating system tools.
 Date: 2021-12-16
 Author: Richard Lennert
 Modified: 2021-12-16
 Product: IBM Security Directory Server V6.4 FP 24
-Template: index
-*/)
+---
 # Install and update IBM  Security Directory Server V6.4
 
-> **Note:** IBM DB2 installation and instance creation is not included in this manual, the minimum required DB2 level for SDS: **IBM DB2 10.5.0.4** but it is highly recommended to use the latest DB2 version supported by ISDS
+> **Note:** IBM DB2 installation and instance creation is not included in this manual, the minimum required DB2 level for IBM Security Directory Server V6.4 FP 24 is **IBM DB2 10.5.0.4** but it is highly recommended to use the latest DB2 version supported by ISDS
 
 > **All steps below must be executed as root user!**
 
@@ -21,7 +20,7 @@ Template: index
 + DB2 instance owner username and password: `ldapdb` / `P@ssw0rd`
 + ISDS instance name: `idsldap`
 
-# Ensure OS prerequisites are met
+## Ensure OS prerequisites are met
 
 1. Enable time synchronization using NTP
 
@@ -55,7 +54,7 @@ Then reboot the server.
 
 3. Make sure the local firewall allows TCP ports 389 and 636 to receive incoming connections.
 
-4. Make sure both nodes can resolve each other's and their own hostnames either using a DNS server or the local host file.
+4. Ensure that the server can resolve its own hostname either using a DNS server or the local host file.
 
 5. Install prerequisite packages
 Install the required packages with the following command:
@@ -64,7 +63,7 @@ Install the required packages with the following command:
 dnf install ksh psmisc libnsl
 ```
 
-# Install ISDS packages
+## Install ISDS packages
 
 Extract the three parts of the latest fix package and the activation kit, each of them to a separate empty folder:
 + ISDS Server (`6.4.0.24-ISS-ISDS-LinuxX64-IF0024.tar.gz`)
@@ -123,7 +122,7 @@ usermod idsldap -G db2iadm1
 usermod root -G db2iadm1
 ```
 
-# Create ISDS instance
+## Create ISDS instance
 
 > **Make sure to use a secure random encryption seed and salt.**
 

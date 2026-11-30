@@ -1,12 +1,11 @@
-[metadata]: # (/*
+---
 Title: ISIM cluster OS upgrade zero downtime, no reinstall
 Description: Zero downtime OS upgrade of an ISIM cluster, without running the product installer
 Date: 2022-03-16
 Author: Richard Lennert, Tibor Bősze
 Modified: 2022-04-16
 Product: IBM Security Identity Manager 6.0.22, IBM WebSphere Application Server 8.5
-Template: index
-*/)
+---
 # ISIM cluster OS upgrade zero downtime, no reinstall
 
 ## Introduction
@@ -48,6 +47,7 @@ The migration consists of the following activities:
 Note that during this process, workflow instances will not have to be cancelled or aborted, functionality is not affected, and performance penalties are also negligible if there are sufficient hardware resources to run all new nodes and the old nodes in parallel. If the available hardware does not allow for this scenario, there may be a trade-off in performance depending on the workload, but downtime can still be avoided. In this case, the set of cluster members has to be split and migrated in iterations, which is more time consuming but will allow the required number of members to actively serve workload throughout the process in order to meet SLA. See further details on this topic at the end of this guide.
 
 ## WebSphere application server
+
 This section is applicable to the WebSphere Application Server (WAS) clusters where the ISIM application was deployed.
 
 These steps can handle fixpack level differences between the old and new WAS versions (e.g. 8.5.5.10 -> 8.5.5.20) but they are not suitable for changing major versions (8.5.5 -> 9.0.5).
@@ -91,7 +91,7 @@ In this section the following macros are used to refer to common folder paths, p
 
    For example:
 
-   <img src="dmgr_profile_create.png" width="50%"/>
+   ![](dmgr_profile_create.png)
 
    **Use the same administrative username and password from the old node.**
 
@@ -246,15 +246,15 @@ In this section the following macros are used to refer to common folder paths, p
 
    For example:
 
-   <img src="server_settings.png" width="50%"/>
+   ![](server_settings.png)
 
 8. Navigate to `Servers > Core Groups > DefaultCoreGroup > Policies` and click the policy name of the new application server node in the cluster. The format of the name is `itim_bus_<nodename>_<appserver name>_policy`.
 
-   <img src="coregroup_policies.png" width="50%"/>
+   ![](coregroup_policies.png)
 
    Click `Static group servers` and add the new node to the panel on the right side labeled `Static group servers`.
 
-   <img src="static_group_servers.png" width="50%"/>
+   ![](static_group_servers.png)
 
 9. Start the server(s) on the new node, and ensure that the ITIM application was started. Navigate to `Buses > itim_bus > Messaging engines`, and make sure that both engines started successfully.
 
