@@ -5,7 +5,6 @@ Date: 2023-04-14
 Author: Richard Lennert
 Modified: 2023-04-14
 Product: IBM Security Guardium 11.4, IBM JDK 8.0.7.0
-Template: index
 ---
 # Custom classifier Java class for Guardium
 

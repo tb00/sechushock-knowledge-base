@@ -5,7 +5,6 @@ Date: 2023-01-16
 Author: Richard Lennert
 Modified: 2023-01-16
 Product: Thyoctic / Delinea Secret Server | IBM Security Verify Privilege Vault
-Template: index
 ---
 
 # Secret Server hidden Advanced Configuration page

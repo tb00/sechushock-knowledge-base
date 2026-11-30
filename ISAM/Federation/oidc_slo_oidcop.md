@@ -5,7 +5,6 @@ Date: 2026-11-16
 Author: Richard Lennert
 Modified: 2026-11-16
 Product: IBM Verify Identity Access, Verify OIDC OP
-Template: index
 ---
 # Setting up OIDC back-channel single-logout using the IBM Verify OIDC OP
 

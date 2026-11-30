@@ -5,7 +5,6 @@ Date: 2021-12-16
 Author: Richard Lennert
 Modified: 2021-12-16
 Product: IBM Security Directory Server V6.4 FP 24
-Template: index
 ---
 # Install and update IBM  Security Directory Server V6.4
 

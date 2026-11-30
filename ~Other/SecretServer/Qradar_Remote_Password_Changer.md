@@ -5,7 +5,6 @@ Date: 2021-11-16
 Author: Richard Lennert
 Modified: 2021-11-16
 Product: Thyoctic / Delinea Secret Server | IBM Security Verify Privilege Vault
-Template: index
 ---
 # Setting up the Remote Password Changer (RPC) for QRadar in Secret Server
 
