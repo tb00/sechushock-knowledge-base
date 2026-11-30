@@ -31,6 +31,7 @@ $Variable | Out-File -FilePath "C:\path\to\file.log" -Append
 ```
 
 ## Create Guardium OAUTH Token secret
+
 The password changer for Guardium requires an OAUTH token, this will be stored in a secret.
 Navigate to `Admin > Secret Templates` and click `Create Template`.
 
@@ -50,6 +51,7 @@ Create a `Guardium OAUTH Token` type secret with Guardium's host, an OAUTH clien
 ![](guardium_04_oauth_secret.png)
 
 ## Create Guardium password changer
+
 Navigate to `Admin > Scripts` and create the following two Powershell script resources. Use the `Heartbeat` category for the validate script.
 
 ![](guardium_05_validate_script.png)
@@ -222,6 +224,7 @@ Also make sure that the `Change Password Using Privileged Account` is set to the
 ![](guardium_20_test_account_rpc_setup.png)
 
 ## Test password changer
+
 Finally, test the heartbeat and password changing functions by clicking the `Heartbeat` and `Change Password Now` buttons. Check the results on the `Audit` tab.
 
 ![](guardium_21_smoke_test.png)

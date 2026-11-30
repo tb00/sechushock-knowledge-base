@@ -32,6 +32,7 @@ Run the following command on only **one** of the two nodes.
 ```
 
 ## Verify replication is working
+
 You can verify replication is working between the two servers by issuing the following command against both servers:
 
 ```bash

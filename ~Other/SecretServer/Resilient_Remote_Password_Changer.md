@@ -27,6 +27,7 @@ The password changer for Resilient requires a privileged account that can run th
 ## Setting up the RPC for Resilient Web users in Secret Server
 
 ### Create Resilient OS secret
+
 Create a `Unix Account (SSH)` type secret with that user's credentials, set permissions, checkout and password changing as appropriate.
 
 ![](resilient_01_os_account.png)
@@ -34,6 +35,7 @@ Create a `Unix Account (SSH)` type secret with that user's credentials, set perm
 (`Private Key Passphrase` is empty.)
 
 ### Create Resilient SSH password changer
+
 Navigate to `Admin > Remote Password Changing`, and click `Configure Password Changers`.
 
 ![](resilient_02_add_rpc.png)
@@ -84,6 +86,7 @@ Commands:
 | `6` | `$$CHECKCONTAINS User successfully updated` | `2000` |
 
 ### Create Secret Template
+
 Navigate to `Admin > Secret Templates` and click `Create Template`.
 
 ![](resilient_07_create_template.png)
@@ -113,6 +116,7 @@ Enable `Remote Password Changing` and `Heartbeat`, select the `Resilient (SSH)` 
 ![](resilient_13_config_rpc.png)
 
 ### Create Resilient Secret
+
 To use the password changer create a secret using the `Resilient Account` template. For example:
 
 ![](resilient_14_test_account.png)
@@ -122,6 +126,7 @@ On the `Remote Password Changing` tab in the `Associated Secrets` section add th
 ![](resilient_15_test_rpc_config.png)
 
 ### Test password changer
+
 Finally, test the heartbeat and password changing functions by clicking the `Heartbeat` and `Change Password Now` buttons. Check the results on the `Audit` tab.
 
 ![](resilient_16_smoke_test.png)
@@ -129,6 +134,7 @@ Finally, test the heartbeat and password changing functions by clicking the `Hea
 ## Setting up the RPC for Resilient CLI/SSH users in Secret Server
 
 ### Create Resilient OS secret
+
 Create a `Unix Account (SSH)` type secret with that user's credentials, set permissions, checkout and password changing as appropriate.
 
 ![](resilient_01_os_account.png)
@@ -136,6 +142,7 @@ Create a `Unix Account (SSH)` type secret with that user's credentials, set perm
 (`Private Key Passphrase` is empty.)
 
 ### Create Secret Template
+
 Navigate to `Admin > Secret Templates` and click `Create Template`.
 
 ![](resilient_07_create_template.png)
@@ -165,6 +172,7 @@ Enable `Remote Password Changing` and `Heartbeat`, select the `Unix Account SUDO
 ![](resilient_22_cli_config_rpc.png)
 
 ### Create Resilient Secret
+
 To use the password changer create a secret using the `Resilient CLI Account` template. For example:
 
 ![](resilient_23_cli_test_account.png)
@@ -174,6 +182,7 @@ On the `Remote Password Changing` tab in the `Associated Secrets` section add th
 ![](resilient_24_cli_test_rpc_config.png)
 
 ### Test password changer
+
 Finally, test the heartbeat and password changing functions by clicking the `Heartbeat` and `Change Password Now` buttons. Check the results on the `Audit` tab.
 
 ![](resilient_25_cli_smoke_test.png)

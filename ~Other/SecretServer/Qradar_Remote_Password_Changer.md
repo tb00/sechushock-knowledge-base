@@ -34,12 +34,14 @@ $Variable | Out-File -FilePath "C:\path\to\file.log" -Append
 ## Setting up the RPC for QRadar Web users in Secret Server
 
 ### Before getting started
+
 The following information is needed from QRadar to set up a password changer.
 - QRadar API key
 - QRadar host and port information
 - An account whose password will be changed
 
 ### Create QRadar API Key secret
+
 The password changer for QRadar requires an API key, this will be stored in a secret.
 Navigate to `Admin > Secret Templates` and click `Create Template`.
 
@@ -59,6 +61,7 @@ Create a `QRadar API Key` type secret with QRadar's host and its API Key, set pe
 ![](qradar_04_apikey_secret.png)
 
 ### Create QRadar password changer
+
 Navigate to `Admin > Scripts` and create the following two Powershell script resources. Use the `Heartbeat` category for the validate script.
 
 ![](qradar_05_validate_script.png)
@@ -163,6 +166,7 @@ Script Args: `$[1]$HOST $USERNAME $NEWPASSWORD $[1]$PASSWORD`
 ***Important!*** Both `Save` buttons must be clicked on this screen, so the exclamation mark next to the eye icons disappears.
 
 ### Create Secret Template
+
 Navigate to `Admin > Secret Templates` and click `Create Template`.
 
 ![](qradar_11_new_secret_template.png)
@@ -194,6 +198,7 @@ Enable `Remote Password Changing` and `Heartbeat`, select the `QRadar (Powershel
 For the `Default Privileged Account` provide an AD account that has the necessary privileges to run Powershell scripts on the Web and Distributed Engine nodes (by default a member of Remote Management Users group).
 
 ### Create QRadar Secret
+
 To use the password changer create a secret using the `QRadar Account` template. For example:
 
 ![](qradar_18_create_qradar_secret.png)
@@ -203,6 +208,7 @@ On the `Remote Password Changing` tab in the `Associated Secrets` section add th
 ![](qradar_19_account_rpc_settings.png)
  
 ### Test password changer
+
 Finally, test the heartbeat and password changing functions by clicking the `Heartbeat` and `Change Password Now` buttons. Check the results on the `Audit` tab.
 
 ![](qradar_20_smoketest.png)
@@ -210,6 +216,7 @@ Finally, test the heartbeat and password changing functions by clicking the `Hea
 ## Setting up the RPC for QRadar SSH users in Secret Server
 
 ### Create QRadar SSH password changer
+
 Navigate to `Admin > Remote Password Changing`, and click `Configure Password Changers`.
 
 ![](qradar_07_add_password_changer.png)
@@ -252,6 +259,7 @@ Commands:
 | `3` | `$NEWPASSWORD` | `30000` |
 
 ### Create Secret Template
+
 Navigate to `Admin > Secret Templates` and click `Create Template`.
 
 ![](qradar_11_new_secret_template.png)
@@ -281,6 +289,7 @@ Enable `Remote Password Changing` and `Heartbeat`, select the `QRadar root (SSH)
 ![](qradar_29_cli_config_rpc.png)
 
 ### Create QRadar root Secret
+
 To use the password changer create a secret using the `QRadar root account` template. For example:
 
 ![](qradar_30_cli_test_account.png)
@@ -290,6 +299,7 @@ On the `Remote Password Changing` tab in the `Associated Secrets` section add th
 ![](qradar_31_cli_test_rpc_config.png)
 
 ### Test password changer
+
 Finally, test the heartbeat and password changing functions by clicking the `Heartbeat` and `Change Password Now` buttons. Check the results on the `Audit` tab.
 
 ![](qradar_32_cli_smoke_test.png)

@@ -54,6 +54,7 @@ claim = attr::x-client-certificate
 claim = attr::tagvalue_session_index::tagvalue_session_index
 ...
 ```
+
 ### Define OIDC Client with back-channel logout
 
 Define a client with the back-channel logout configuration. Substitute `client_id`, `client_secret`, `client_name` and `redirect_uris` as appropriate for your environment. The configuration of back-channel logout can be found under `single_logout_settings`. Substitute `logout_endpoint` and `post_logout_redirect_uris` as appropriate.
