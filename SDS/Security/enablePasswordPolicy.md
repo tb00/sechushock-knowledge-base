@@ -1,11 +1,12 @@
-[metadata]: # (/*
+---
 Title: Enable Password Policy in IBM SDS
 Author: Tamas Bures
 Date: 2018-03-28
-Template: index
-*/)
+---
 # Enable Password Policy in IBM SDS
+
 ## Enabling Global Password Policy
+
 1. Create an LDIF file with the following content (i.e. `enableGlobalPasswordPolicy.ldif`):
 	
 	```ldif
@@ -40,6 +41,7 @@ Template: index
 	```
 
 ## Create password policy
+
 1. Create an LDIF file with the following content (i.e.: `passwordPolicy.ldif`):
 	
 	```ldif
@@ -80,6 +82,7 @@ Template: index
 	```
 
 ## Attach the policy to user
+
 1. Create an LDIF file with the following content (i.e.: `attachPolicy.ldif`):
 	
 	```ldif
@@ -115,6 +118,7 @@ Template: index
 	```
 
 ## Verify that old passwords are stored on the user
+
 > Before executing the following command, make sure, that the user has changed its password.
 
 1. Execute the following command:
@@ -144,7 +148,8 @@ Template: index
 	```
 > Note that `pwdHistory` attribute contains all previous passwords since the password policy enabled for this user.
 
-# Password policy configuration attributes
+## Password policy configuration attributes
+
 - **pwdPolicyStartTime:** This attribute contains the time when the password policy was turned ON.
 
 - **pwdAttribute:** specifies the name of the attribute to which the password policy is being applied, this attribute can only be set to the userPassword attribute.
