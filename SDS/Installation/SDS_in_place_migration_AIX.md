@@ -1,15 +1,14 @@
-[metadata]: # (/*
+---
 Title: Upgrade SDS 6.3 to 6.4 in place on AIX
 Description: Basic guide to install and configure IBM SDS V6.4.
 Date: 2019-02-14
-Author: Peter Kovacsics and Tamas Bures
-Template: index
-*/)
+Author: Peter Kovacsics, Tamas Bures
+---
 # Upgrade SDS 6.3 to 6.4 in place on AIX
 
 Quick in place migration from version 6.3 to 6.4 on AIX.
 
-# Prerequisites
+## Prerequisites
 
 ```bash
 lslpp -l xlC\*
@@ -17,7 +16,7 @@ lslpp -l bos.loc\*
 lslpp -l X11.adt.lib
 ```
 	
-# Backup
+## Backup
 
 ```bash
 /opt/IBM/ldap/V6.3/sbin/idsslapd -I idsldap -k
@@ -43,9 +42,9 @@ cd /opt/IBM/ldap/V6.3/sbin
 ls -l /tmp/ids63backup/BACKUP_FILES/
 ```
 	
-# Installing binaries
+## Installing binaries
 
-## Installing IBM Installation Manager
+### Installing IBM Installation Manager
 
 ```bash
 cd /tmp/install
@@ -58,9 +57,9 @@ cd /tmp/install
 rm -r im
 ```
 	
-## Manual installation of IBM DB2 10.5.0.10
+### Manual installation of IBM DB2 10.5.0.10
 
-### Preparing installation files
+#### Preparing installation files
 
 ```bash
 cd /tmp/install
@@ -70,7 +69,7 @@ tar -xvf v10.5fp10_aix64_universal_fixpack.tar
 rm -r v10.5fp10_aix64_universal_fixpack.tar
 ```
 
-### Stopping DB2 fmcd process
+#### Stopping DB2 fmcd process
 
 > **Help:** [How to stop db2fcmd](https://www-01.ibm.com/support/docview.wss?uid=swg21967490)
 
@@ -79,7 +78,7 @@ rm -r v10.5fp10_aix64_universal_fixpack.tar
 db2fmcu -d
 ```
 	
-### Stopping DB2
+#### Stopping DB2
 
 ```bash
 su - db2ldap
@@ -89,7 +88,7 @@ exit
 exit
 ```
 
-### Install DB2
+#### Install DB2
 
 ```bash
 cd /tmp/install/universal
@@ -108,9 +107,9 @@ cd /tmp/install
 rm -r universal
 ```
 
-## Installing of IBM Security Directory Server V6.4
+### Installing of IBM Security Directory Server V6.4
 
-### Preparing installation files
+#### Preparing installation files
 
 ```bash
 chown root sds64-aix-ppc64.iso
@@ -119,7 +118,7 @@ export ODMDIR=/etc/objrepos (loopmount issue 1310-002)
 loopmount -i /tmp/install/sds64-aix-ppc64.iso -o "-V cdrfs -o ro" -m /mnt/sds_iso
 ```
 		
-### Import DB2 license file
+#### Import DB2 license file
 **First logout from ssh & login back again!**
 
 ```bash
@@ -128,7 +127,7 @@ loopmount -i /tmp/install/sds64-aix-ppc64.iso -o "-V cdrfs -o ro" -m /mnt/sds_is
 /data/opt/db2_10_05/adm/db2licm -l
 ```
 	
-### Preparing response file for installation
+#### Preparing response file for installation
 
 ```bash
 cp /mnt/sds_iso/SilentInstallScripts/sds_silent_install_response.xml /tmp/install/sdsrsp.xml
@@ -147,7 +146,7 @@ key='user.jdk.executable.path,com.ibm.security.directoryserver.v64' value='/mnt/
 key='user.gskit.executable.path,com.ibm.security.directoryserver.v64' value='/mnt/sds_iso/ibm_gskit'
 ```
 	
-### Silent install
+#### Silent install
 
 ```bash
 cd /tmp/install
@@ -156,7 +155,7 @@ cd /opt/IBM/InstallationManager/eclipse/tools
 ./imcl input /tmp/install/sdsrsp.xml -acceptLicense -showProgress
 ```  
 	
-### Remove installation media
+#### Remove installation media
 
 ```bash
 loopumount -l loop0 -m /mnt/sds_iso
@@ -166,9 +165,9 @@ rm -r /tmp/install/sds64-aix-ppc64.iso
 rm -r /tmp/install/sdsrsp.xml
 ```
   
-# Applying fixes
+## Applying fixes
 
-## Java 6.0.16.2 -> 8.0.5.20
+### Java 6.0.16.2 -> 8.0.5.20
 ```bash
 cd /tmp/install
 chown root 8.0.5.20-ISS-JAVA-AIX-FP0020.tar
@@ -179,7 +178,7 @@ mv /tmp/install/java /opt/IBM/ldap/V6.4/
 /opt/IBM/ldap/V6.4/java/bin/java -version
 ```
 
-## GSKit 8.0.50.57 -> 8.0.55.2
+### GSKit 8.0.50.57 -> 8.0.55.2
 
 ```bash
 cd /tmp/install
@@ -206,7 +205,7 @@ cd /tmp/install
 rm -r 8.0.55.2-ISS-GSKIT-AIX-FP002
 ```
 
-## SDS 6.4.0.0 -> 6.4.0.17
+### SDS 6.4.0.0 -> 6.4.0.17
 ```bash
 cd /tmp/install
 chown root 6.4.0.17-ISS-ISDS-AIX-IF0017.tar.gz
@@ -228,7 +227,7 @@ cd /tmp/install
 rm -r 6.4.0.17-ISS-ISDS-AIX-IF0017
 ```
 	
-# Migration
+## Migration
 [Migration document](https://www-01.ibm.com/support/docview.wss?uid=swg21968781)
 
 ```bash
@@ -296,14 +295,14 @@ exit
 less /home/idsldap/idsslapd-idsldap/etc/ibmslapd.conf
 ```
 	  
-# Re-enable db2fmcd
+## Re-enable db2fmcd
 ```bash
 /data/opt/db2_10_05/bin/db2fmcu -u -p /data/opt/db2_10_05/bin/db2fmcd
 cat /etc/inittab | grep db2fm
 ps -ef | grep db2fmc
 ```
 	
-# Check exports
+## Check exports
 ```bash
 cat ./profile
 ```

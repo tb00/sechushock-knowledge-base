@@ -1,18 +1,18 @@
-[metadata]: # (/*
+---
 Title: Install and update IBM  Security Directory Server V6.4
 Description: Basic guide to install and configure IBM SDS V6.4.
 Date: 2018-05-06
 Modified: 2018-05-06
 Author: Tamas Bures
-Template: index
-*/)
+---
 # Install and update IBM  Security Directory Server V6.4
 
 > **Note:** IBM DB2 installation is not included in this manual, the minimum required DB2 level for SDS: **IBM DB2 10.5.0.9**
 
 > **All steps below must be executed as root user!**
 
-# Install prerequisites packages on RHEL
+## Install prerequisites packages on RHEL
+
 1. Enable RHEL extra repository
 	
 	```bash
@@ -86,7 +86,8 @@ Template: index
 	
 	>Issue the xclock command and if the xclock window appears, go on.
 
-# Installing IBM Installation Manager 1.8.0 (IM)
+## Installing IBM Installation Manager 1.8.0 (IM)
+
 1. Navigate to IM installaion package on the mounted ISO file folder (`/mnt`)
 
 	```
@@ -102,7 +103,8 @@ Template: index
 3. Follow the on screen instructions to install IBM Installation Manager to directory `/opt/IBM/InstallationManager`
 4. When installation finished, click `Restart Installation Manager` button.
 
-# Upgrading IBM IM to version 1.8.8
+## Upgrading IBM IM to version 1.8.8
+
 1. Navigate to directory where you store the update packages _(in this manual it is `/home/admin/updates`)_
 
 	```bash
@@ -143,7 +145,8 @@ Template: index
 Command: rm -rf /home/admin/updates/im_188
 ```
 
-# Installing IBM Security Directory Server (SDS)
+## Installing IBM Security Directory Server (SDS)
+
 1. Locate the response file `/home/admin/SDSInstall-Response.xml`
 2. If you work with different paths, adjust the paths of the mount point (`/mnt`) in the XML file _(edit the file)_:
 
@@ -195,8 +198,10 @@ Command: rm -rf /home/admin/updates/im_188
 	umount /mnt (or the path where you mounted the iso)
 	```
 
-# Upgrading IBM SDS
-## Updating IBM Java
+## Upgrading IBM SDS
+
+### Updating IBM Java
+
 1. Create a backup of the previous version of Java
 
 	```bash
@@ -243,7 +248,8 @@ Java(TM) SE Runtime Environment (build pxa6460sr16fp26-20160508_01(SR16 FP26))
 rm -rf /home/admin/updates/sds_java_fix
 ```
 
-## Updating IBM GSKit
+### Updating IBM GSKit
+
 1. Create a temp directory to hold the extracted files
 
 	```bash
@@ -282,7 +288,8 @@ rm -rf /home/admin/updates/sds_java_fix
 	rm -rf /home/admin/updates/sds_gskit_fix
 	```
 
-## Updating SDS binaries
+### Updating SDS binaries
+
 1. Create a temp directory to hold the extracted files
 
 	```bash
@@ -315,7 +322,8 @@ rm -rf /home/admin/updates/sds_java_fix
 	rm -rf /home/admin/updates/sds_fix
 	```
 
-# Creating and configuring SDS instance
+## Creating and configuring SDS instance
+
 1. Creating the directory server instance _(replace the placeholders with values fulfill your needs - if you are fine with provided values, remove the <> from the command before executing except passwords)_
 
 	```bash
