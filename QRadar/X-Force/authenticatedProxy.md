@@ -1,12 +1,10 @@
-[metadata]: # (/*
+---
 Title: Authenticated Proxy for X-Force in QRadar
 Author: László Czap, Péter Tusnády
 Date: 2019-08-13
-Template: index
-*/)
+---
 
 # Authenticated Proxy for X-Force in QRadar
-
 
 When you want to enable X-Force updates through a proxy that requires basic authentication you need to follow the steps from this tech note: [https://www-01.ibm.com/support/docview.wss?uid=swg21701213#proxy](https://www-01.ibm.com/support/docview.wss?uid=swg21701213#proxy)
 
@@ -23,8 +21,8 @@ and
 ```
 license.xforce-security.com
 ```
-The log files you want to check to see if X-Force updates work fine are: <br>
+The log files you want to check to see if X-Force updates work fine are:
 ```
-/var/log/dca/dca_info.log<br>
+/var/log/dca/dca_info.log
 /var/log/dca/sca_server.log
 ```

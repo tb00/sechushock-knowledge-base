@@ -1,14 +1,15 @@
-[metadata]: # (/*
+---
 Title: Expand IBM BPM cluster using command line
 Author: Tamas Bures
 Date: 2019-08-13
 Description: How to add new nodes to existing IBM BPM cluster
-Template: index
-*/)
+---
 # Expand IBM BPM cluster using command line
+
 It's not very easy to understand how to add new managed nodes to an existing IBM BPM 8.5.X clusters. See here how.
 
-# Export Deployment Environment properties
+## Export Deployment Environment properties
+
 IBM BPM is using a so called deployment environment properties file to create / modify environments. This file was used when you created your currently working, existing topology. It's the best if you have this file. If you have, jump right to the next section of this tutorial.
 
 If you don't have the file, don't worry, you can create this file using the `BPMConfig` tool in your existing installation. Follow the steps below:
@@ -32,7 +33,8 @@ If you don't have the file, don't worry, you can create this file using the `BPM
 	
 3. Save the generated file.
 
-# Add information about new node
+## Add information about new node
+
 Now you can declare the new nodes to be added to your environment. Follow the steps below.
 
 1. Open the `<De_NAME>.properties` file with a text editor.
@@ -113,7 +115,7 @@ Now you can declare the new nodes to be added to your environment. Follow the st
 
 4. Save the file and upload to the server(s) where you want to create the new managed nodes and profiles.
 
-# Create new node(s)
+## Create new node(s)
 
 To create the new nodes, simply copy the modified properties file to all of your new node(s) (if you add multiple) and execute the following command on each:
 
